@@ -68,7 +68,7 @@ import {
 } from "anistix";
 import { CopyButton } from "./CopyButton";
 
-type StageBackground = "paper" | "studio" | "grid";
+type StageBackground = "paper" | "studio";
 
 type StickerPack = "dev" | "ronin" | "halftone" | "logos" | "punchlines" | "git-bot" | "soft-fashion";
 
@@ -160,7 +160,6 @@ const PACKS: Array<{ id: "all" | StickerPack; label: string }> = [
 const STAGE_BACKGROUNDS: Array<{ id: StageBackground; label: string }> = [
   { id: "paper", label: "Paper" },
   { id: "studio", label: "Studio" },
-  { id: "grid", label: "Grid" },
 ];
 
 export function StickerWorkbench() {
@@ -169,10 +168,17 @@ export function StickerWorkbench() {
   const [selectedId, setSelectedId] = useState<string>(STICKERS[0].id);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [size, setSize] = useState(148);
-  const [speed, setSpeed] = useState(1);
   const [stageBg, setStageBg] = useState<StageBackground>("studio");
   const [svgMarkup, setSvgMarkup] = useState("");
   const previewRef = useRef<HTMLDivElement>(null);
+
+  const packCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: STICKERS.length };
+    for (const s of STICKERS) {
+      counts[s.pack] = (counts[s.pack] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
 
   const filteredStickers = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -211,7 +217,7 @@ export function StickerWorkbench() {
     if (!isPreviewOpen) return;
     const svg = previewRef.current?.querySelector("svg");
     setSvgMarkup(svg ? new XMLSerializer().serializeToString(svg) : "");
-  }, [isPreviewOpen, activeSticker.id, size, speed]);
+  }, [isPreviewOpen, activeSticker.id, size]);
 
   useEffect(() => {
     if (!isPreviewOpen) return;
@@ -236,91 +242,86 @@ export function StickerWorkbench() {
   const tsxSnippet = `import { ${activeSticker.componentName} } from "anistix";\n\n<${activeSticker.componentName} size={${size}} />`;
 
   const stageGroundClass =
-    stageBg === "paper"
-      ? "as-ground-paper"
-      : stageBg === "studio"
-        ? "as-ground-studio"
-        : "as-checkerboard";
+    stageBg === "paper" ? "as-ground-paper" : "as-ground-studio";
 
   const ActiveComponent = activeSticker.component;
   const stickerElement = (
     <ActiveComponent
       size={size}
       aria-label={activeSticker.name}
-      style={{ "--stix-speed": String(speed) } as React.CSSProperties}
     />
   );
 
-function renderCard(sticker: StickerItem, index: number) {
+  function renderCard(sticker: StickerItem) {
     const Comp = sticker.component;
     const isSelected = activeSticker.id === sticker.id;
-    const snippet = `import { ${sticker.componentName} } from "anistix";\n\n<${sticker.componentName} size={148} />`;
     return (
-      <div
+      <button
         key={sticker.id}
-        className={`flex flex-col overflow-hidden rounded-2xl border bg-as-surface transition-transform duration-200 hover:-translate-y-1 ${
+        type="button"
+        onClick={() => openPreview(sticker.id)}
+        aria-label={`Customize ${sticker.name}`}
+        className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-as-canvas transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer ${
           isSelected && isPreviewOpen
-            ? "border-as-accent ring-1 ring-as-accent"
-            : "border-as-line-faint hover:border-as-line"
+            ? "border-as-text-strong"
+            : "border-as-line-faint"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-as-line-faint bg-as-chrome/60 px-3 py-1.5 font-mono text-xs text-as-text-faint">
-          <span className="font-semibold text-as-text-strong">
-            #{String(index + 1).padStart(2, "0")}
+        <div className="flex h-36 w-full items-center justify-center bg-as-well/45 p-4">
+          <div className="transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-2">
+            <Comp size={120} aria-hidden />
+          </div>
+        </div>
+        <div className="border-t border-as-line-faint bg-as-surface px-3 py-2 text-center">
+          <span className="block truncate text-xs font-bold tracking-tight text-as-text-strong">
+            {sticker.name}
           </span>
-          <span className="truncate">{sticker.category}</span>
         </div>
-
-        <button
-          type="button"
-          onClick={() => openPreview(sticker.id)}
-          className="group flex aspect-square w-full items-center justify-center bg-as-well as-halftone p-6 cursor-pointer"
-          aria-label={`Preview ${sticker.name}`}
-        >
-          <div className="transition-transform duration-200 group-hover:scale-105">
-            <Comp size={152} aria-hidden />
-          </div>
-        </button>
-
-        <div className="flex flex-col gap-2.5 p-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="truncate text-sm font-bold tracking-tight text-as-text-strong">
-              {sticker.name}
-            </h3>
-            <span className="shrink-0 rounded-md bg-as-well px-1.5 py-0.5 font-mono text-xs text-as-text-faint">
-              &lt;{sticker.componentName} /&gt;
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <CopyButton
-              text={snippet}
-              label="Copy TSX"
-              copiedLabel="Copied!"
-              variant="primary"
-              className="h-8 flex-1 rounded-lg px-3 text-xs font-semibold"
-            />
-            <button
-              type="button"
-              onClick={() => openPreview(sticker.id)}
-              className="inline-flex h-8 items-center justify-center rounded-lg border border-as-line bg-as-canvas px-3 text-xs font-semibold text-as-text-strong hover:bg-as-well cursor-pointer"
-            >
-              Edit
-            </button>
-          </div>
-        </div>
-      </div>
+      </button>
     );
   }
 
   return (
     <section
       id="workbench"
-      className="mx-auto max-w-5xl px-4 py-8 sm:px-6"
+      className="mx-auto max-w-5xl px-4 py-6 sm:px-6"
       aria-label="Sticker collection and preview"
     >
-      <div className="flex flex-col gap-3 pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Sticker pack filter">
+      <div className="mb-6 space-y-3 rounded-2xl border-2 border-as-line bg-as-surface p-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex-1">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-as-text-faint"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search stickers by name, pack, or keyword..."
+              aria-label="Search stickers"
+              className="h-9 w-full rounded-xl border border-as-line-faint bg-as-canvas pl-9 pr-3 text-xs text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-accent"
+            />
+          </div>
+          <span className="shrink-0 px-1 font-mono text-[11px] text-as-text-faint">
+            {filteredStickers.length} of {STICKERS.length} stickers
+          </span>
+        </div>
+
+        <div
+          className="flex flex-wrap items-center gap-1.5 border-t border-as-line-faint pt-2.5"
+          role="tablist"
+          aria-label="Sticker pack filter"
+        >
           {PACKS.map((pack) => {
             const active = activePack === pack.id;
             return (
@@ -330,198 +331,201 @@ function renderCard(sticker: StickerItem, index: number) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActivePack(pack.id)}
-                className={`inline-flex h-8 items-center rounded-md px-3 text-xs font-semibold cursor-pointer ${
+                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tracking-tight whitespace-nowrap cursor-pointer ${
                   active
-                    ? "bg-as-accent text-as-accent-text"
-                    : "border border-as-line-faint bg-as-surface text-as-text-strong hover:bg-as-chrome"
+                    ? "border-as-accent bg-as-accent text-as-accent-text"
+                    : "border-transparent bg-as-well/60 text-as-text"
                 }`}
               >
-                {pack.label}
+                <span>{pack.label}</span>
+                <span
+                  className={`font-mono text-[10px] ${
+                    active ? "opacity-80" : "text-as-text-faint"
+                  }`}
+                >
+                  {packCounts[pack.id] ?? 0}
+                </span>
               </button>
             );
           })}
         </div>
-
-        <div className="relative w-full sm:w-60">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-as-text-faint"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search stickers..."
-            aria-label="Search stickers"
-            className="h-9 w-full rounded-md border border-as-line-faint bg-as-surface pl-9 pr-3 text-sm text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-accent"
-          />
-        </div>
       </div>
 
-      <div className="space-y-12">
-        {packSections.length > 0 ? (
-          packSections.map((section) => (
-            <div key={section.id}>
-              <div className="mb-4 flex items-center justify-between border-b border-as-line-faint pb-2">
-                <h2 className="text-lg font-extrabold tracking-tight text-white mix-blend-difference">
-                  {section.label}
-                </h2>
-                <span className="font-mono text-xs text-white mix-blend-difference opacity-80">
-                  {section.items.length}{" "}
-                  {section.items.length === 1 ? "sticker" : "stickers"}
-                </span>
-              </div>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {section.items.map((sticker, index) => renderCard(sticker, index))}
-              </div>
+      <div className="rounded-3xl border-2 border-as-line bg-as-surface p-5 sm:p-7">
+        <div className="space-y-12">
+          {packSections.length > 0 ? (
+            packSections.map((section, sectionIndex) => {
+              const isDark = sectionIndex % 2 === 0;
+              return (
+                <div key={section.id}>
+                  <div
+                    className={`mb-7 flex items-center justify-between rounded-xl border border-as-line-faint px-4 py-2.5 ${
+                      isDark
+                        ? "bg-as-accent text-as-accent-text"
+                        : "bg-as-chrome text-as-text-strong"
+                    }`}
+                  >
+                    <h2 className="text-sm font-black tracking-wider uppercase">
+                      {section.label}
+                    </h2>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${
+                        isDark
+                          ? "border-as-accent-text/25 bg-as-surface text-as-text-strong"
+                          : "border-as-line bg-as-canvas text-as-text-strong"
+                      }`}
+                    >
+                      {section.items.length}{" "}
+                      {section.items.length === 1 ? "sticker" : "stickers"}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                    {section.items.map((sticker) => renderCard(sticker))}
+                  </div>
+                </div>
+              );
+            })
+          ) : (
+            <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-as-line bg-as-canvas px-6 py-12 text-center">
+              <p className="text-sm font-semibold text-as-text-strong">
+                No stickers match &ldquo;{search}&rdquo;
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch("");
+                  setActivePack("all");
+                }}
+                className="mt-3 rounded-full bg-as-accent px-4 py-1.5 text-xs font-bold uppercase text-as-accent-text cursor-pointer"
+              >
+                Clear filters
+              </button>
             </div>
-          ))
-        ) : (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-as-line bg-as-surface px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-as-text-strong">
-              No stickers match &ldquo;{search}&rdquo;
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearch("");
-                setActivePack("all");
-              }}
-              className="mt-3 rounded-md bg-as-accent px-4 py-1.5 text-xs font-semibold text-as-accent-text cursor-pointer"
-            >
-              Clear filters
-            </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {isPreviewOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={`${activeSticker.name} settings`}
           onClick={() => setIsPreviewOpen(false)}
         >
           <div
-            className="as-modal-in w-full max-w-2xl overflow-hidden rounded-xl border border-as-line bg-as-surface shadow-2xl"
+            className="as-modal-in max-h-[calc(100vh-5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border border-as-line-faint bg-as-surface p-5 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-as-line-faint bg-as-chrome px-4 py-3">
-              <div>
-                <h2 className="text-base font-extrabold tracking-tight text-as-text-strong">
+            <div className="mb-5 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-lg font-bold tracking-tight text-as-text-strong">
                   {activeSticker.name}
                 </h2>
-                <p className="font-mono text-xs text-as-text-faint">
-                  &lt;{activeSticker.componentName} size=&#123;{size}&#125; /&gt;
-                </p>
+                <span className="rounded-full bg-as-well px-2.5 py-0.5 font-mono text-[11px] font-medium text-as-text-faint">
+                  {activeSticker.pack}
+                </span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1">
-                  {STAGE_BACKGROUNDS.map((bg) => (
-                    <button
-                      key={bg.id}
-                      type="button"
-                      onClick={() => setStageBg(bg.id)}
-                      className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
-                        stageBg === bg.id
-                          ? "bg-as-accent text-as-accent-text"
-                          : "bg-as-well text-as-text hover:bg-as-surface"
-                      }`}
-                    >
-                      {bg.label}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsPreviewOpen(false)}
-                  aria-label="Close sticker settings"
-                  className="inline-flex size-7 items-center justify-center rounded-md border border-as-line bg-as-well text-sm font-bold text-as-text-strong hover:bg-as-surface cursor-pointer"
-                >
-                  ×
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setIsPreviewOpen(false)}
+                aria-label="Close sticker settings"
+                className="inline-flex size-8 items-center justify-center rounded-full bg-as-well text-base text-as-text cursor-pointer"
+              >
+                ×
+              </button>
             </div>
 
-            <div
-              ref={previewRef}
-              className={`flex min-h-64 items-center justify-center p-6 ${stageGroundClass}`}
-            >
-              {stickerElement}
-            </div>
-
-            <div className="space-y-4 p-5">
-              <div className="grid grid-cols-2 gap-3">
-                <label className="flex flex-col gap-1 rounded-lg bg-as-well p-2.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-as-text-strong">Size</span>
-                    <span className="font-mono text-xs text-as-text-faint">{size}px</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={72}
-                    max={220}
-                    step={4}
-                    value={size}
-                    onChange={(e) => setSize(Number(e.target.value))}
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1 rounded-lg bg-as-well p-2.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-as-text-strong">Tempo</span>
-                    <span className="font-mono text-xs text-as-text-faint">{speed.toFixed(2)}x</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={0.5}
-                    max={2}
-                    step={0.25}
-                    value={speed}
-                    onChange={(e) => setSpeed(Number(e.target.value))}
-                  />
-                </label>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_1.1fr]">
+              <div
+                ref={previewRef}
+                className={`flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-as-line-faint p-4 md:h-[320px] ${stageGroundClass}`}
+              >
+                {stickerElement}
               </div>
 
-              <div className="overflow-hidden rounded-lg bg-as-well">
-                <pre className="overflow-x-auto p-3 font-mono text-xs leading-5 text-as-text-strong">
-                  <code>{tsxSnippet}</code>
-                </pre>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <CopyButton
-                  text={tsxSnippet}
-                  label="Copy TSX"
-                  variant="primary"
-                  className="rounded-md px-4 font-bold text-xs"
-                />
-                {svgMarkup && (
-                  <>
-                    <CopyButton
-                      text={svgMarkup}
-                      label="Copy SVG"
-                      className="rounded-md px-3"
+              <div className="flex flex-col justify-between space-y-5">
+                <div className="space-y-4 rounded-2xl bg-as-well/60 p-4">
+                  <label className="flex items-center gap-3">
+                    <span className="w-20 shrink-0 text-xs font-medium text-as-text">
+                      Size
+                    </span>
+                    <input
+                      type="range"
+                      min={72}
+                      max={220}
+                      step={4}
+                      value={size}
+                      onChange={(e) => setSize(Number(e.target.value))}
+                      className="h-1.5 flex-1 cursor-pointer accent-as-accent"
                     />
-                    <button
-                      type="button"
-                      onClick={handleDownloadSvg}
-                      className="inline-flex h-8.5 items-center justify-center rounded-md border border-as-line bg-as-canvas px-3 text-xs font-medium text-as-text-strong hover:bg-as-well cursor-pointer"
-                    >
-                      ↓ SVG
-                    </button>
-                  </>
-                )}
+                    <span className="w-11 shrink-0 text-right font-mono text-xs font-medium text-as-text-strong">
+                      {size}px
+                    </span>
+                  </label>
+
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-as-text">
+                      Background
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {STAGE_BACKGROUNDS.map((bg) => {
+                        const active = stageBg === bg.id;
+                        const swatchClass =
+                          bg.id === "paper" ? "bg-[#ffffff]" : "bg-[#09090b]";
+                        return (
+                          <button
+                            key={bg.id}
+                            type="button"
+                            onClick={() => setStageBg(bg.id)}
+                            aria-label={`${bg.label} background`}
+                            title={bg.label}
+                            className={`size-6 rounded-full border border-as-line cursor-pointer ${swatchClass} ${
+                              active
+                                ? "ring-2 ring-as-text-strong ring-offset-2 ring-offset-as-surface"
+                                : "opacity-75 hover:opacity-100"
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-as-text-strong">
+                      Usage
+                    </span>
+                    {svgMarkup && (
+                      <button
+                        type="button"
+                        onClick={handleDownloadSvg}
+                        className="inline-flex h-7 items-center justify-center rounded-lg bg-as-well px-2.5 text-[11px] font-medium text-as-text-strong cursor-pointer"
+                      >
+                        ↓ Download SVG
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="overflow-hidden rounded-2xl border border-as-line-faint bg-as-well/60">
+                    <div className="flex items-center justify-between border-b border-as-line-faint px-3.5 py-2">
+                      <span className="font-mono text-[11px] text-as-text-faint">
+                        &lt;{activeSticker.componentName} /&gt;
+                      </span>
+                      <CopyButton
+                        text={tsxSnippet}
+                        label="Copy code"
+                        copiedLabel="Copied!"
+                        variant="primary"
+                        className="h-7 rounded-lg px-2.5 text-[11px] font-medium"
+                      />
+                    </div>
+                    <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-5 text-as-text-strong">
+                      <code>{tsxSnippet}</code>
+                    </pre>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

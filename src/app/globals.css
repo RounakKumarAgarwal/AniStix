@@ -131,6 +131,30 @@ body {
   --as-bar: rgba(255, 255, 255, 0.12);
 }
 
+.navbar {
+  background: #111;
+  border: #bb2424 2px solid;
+  padding: 10px 20px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 40px) 100%,
+    0 100%
+  );
+}
+
+.navbar2 {
+  background: #111;
+  border: #2722cd 2px solid;
+  padding: 1px 20px;
+  clip-path: polygon(
+    40px 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
 @keyframes as-fade-up {
   from {
     opacity: 0;
