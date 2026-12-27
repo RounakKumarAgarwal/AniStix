@@ -61,7 +61,7 @@ const ORGANIC_STICKERS: OrganicSticker[] = [
     size: 92,
     rotate: 18,
     hoverRotate: 26,
-    positionClass: "left-[21%] top-1 hidden md:block",
+    positionClass: "left-[19%] top-1 hidden md:block",
   },
   {
     id: "huh",
@@ -227,7 +227,7 @@ export function ShowcaseSection() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative overflow-hidden pt-20 pb-12 text-as-text-strong sm:pt-24 sm:pb-14">
-        <div className="relative mx-auto flex min-h-[540px] max-w-5xl items-center justify-center px-4 sm:min-h-[580px] sm:px-6">
+        <div className="relative mx-auto flex min-h-135 max-w-5xl items-center justify-center px-4 sm:min-h-145 sm:px-6">
           {/* Organic Surrounding Stickers */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {ORGANIC_STICKERS.map((sticker) => (
@@ -274,30 +274,6 @@ export function ShowcaseSection() {
             {/* Red Cartoon Annotation: "BORING UI? NEVER!" (clear of Huh & StrawHat) */}
             <div className="mb-10 inline-flex items-center gap-1.5 font-hand text-xl text-as-brand-red -rotate-3 sm:mb-14 sm:translate-x-10 sm:text-2xl">
               <span>BORING UI? NEVER!</span>
-              <svg
-                viewBox="0 0 36 22"
-                aria-hidden="true"
-                className="h-5 w-8 stroke-as-brand-red"
-                fill="none"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <motion.path
-                  d="M3 16C12 13 22 9 32 5"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.4, delay: 0.2 }}
-                />
-                <motion.path
-                  d="M25 2L33 5L29 12"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.2, delay: 0.5 }}
-                />
-              </svg>
             </div>
             <h2 className="text-5xl font-black uppercase leading-[0.86] tracking-tighter text-as-text-strong sm:text-7xl md:text-8xl">
               <motion.span
@@ -331,11 +307,11 @@ export function ShowcaseSection() {
                     <motion.span
                       aria-hidden="true"
                       initial={{ opacity: 0, y: -12, rotate: -24, scale: 0.85 }}
-                      whileInView={{ opacity: 1, y: 0, rotate: -16, scale: 1 }}
+                      whileInView={{ opacity: 1, y: 0, rotate: 10, scale: 1 }}
                       viewport={{ once: true, amount: 0.4 }}
                       transition={{ ...SPRING, delay: 0.14 }}
                       whileHover={{ rotate: -6, scale: 1.08 }}
-                      className="pointer-events-auto absolute -top-9 -left-3 z-20 cursor-pointer sm:-top-12 sm:-left-4 md:-top-14 md:-left-5"
+                      className="pointer-events-auto absolute -top-11 -left-3 z-20 cursor-pointer sm:-top-14 sm:-left-4 md:-top-16"
                     >
                       <StrawHat size={52} className="sm:hidden" />
                       <StrawHat size={72} className="hidden sm:block md:hidden" />
