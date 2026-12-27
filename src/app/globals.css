@@ -21,6 +21,24 @@
   --as-accent-2: #52525b;
   --as-bar: rgba(9, 9, 11, 0.12);
 
+  --as-brand-red: #c81e1e;
+  --as-brand-red-hover: #a61818;
+  --as-brand-red-fg: #ffffff;
+  --as-brand-cobalt: #1d4ed8;
+  --as-brand-cobalt-hover: #1e40af;
+  --as-brand-cobalt-soft: rgba(29, 78, 216, 0.1);
+  --as-brand-cobalt-muted: #dbeafe;
+  --as-brand-cobalt-fg: #ffffff;
+
+  --as-footer-bg: #0b0b0d;
+  --as-footer-fg: #ffffff;
+  --as-footer-muted: #d4d4dc;
+  --as-footer-btn-bg: #ffffff;
+  --as-footer-btn-fg: #0b0b0d;
+  --as-footer-wordmark: #ffffff;
+
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+
   --as-shadow-ground: 0 4px 16px rgba(0, 0, 0, 0.05);
   --as-shadow-hero: 0 16px 40px -12px rgba(0, 0, 0, 0.1);
   --as-shadow-satellite: 0 10px 28px -8px rgba(0, 0, 0, 0.14);
@@ -47,6 +65,22 @@
   --as-accent-2: #d4d4d8;
   --as-bar: rgba(255, 255, 255, 0.12);
 
+  --as-brand-red: #dc2626;
+  --as-brand-red-hover: #b91c1c;
+  --as-brand-red-fg: #ffffff;
+  --as-brand-cobalt: #2563eb;
+  --as-brand-cobalt-hover: #1d4ed8;
+  --as-brand-cobalt-soft: rgba(37, 99, 235, 0.18);
+  --as-brand-cobalt-muted: #bfdbfe;
+  --as-brand-cobalt-fg: #ffffff;
+
+  --as-footer-bg: #070709;
+  --as-footer-fg: #f8fafc;
+  --as-footer-muted: #c7c7d1;
+  --as-footer-btn-bg: #f8fafc;
+  --as-footer-btn-fg: #070709;
+  --as-footer-wordmark: #f4f4f6;
+
   --as-shadow-ground: 0 8px 24px rgba(0, 0, 0, 0.5);
   --as-shadow-hero: 0 20px 48px rgba(0, 0, 0, 0.7);
   --as-shadow-satellite: 0 12px 32px rgba(0, 0, 0, 0.75);
@@ -72,8 +106,23 @@
   --color-as-accent-text: var(--as-accent-text);
   --color-as-accent-2: var(--as-accent-2);
   --color-as-bar: var(--as-bar);
+  --color-as-brand-red: var(--as-brand-red);
+  --color-as-brand-red-hover: var(--as-brand-red-hover);
+  --color-as-brand-red-fg: var(--as-brand-red-fg);
+  --color-as-brand-cobalt: var(--as-brand-cobalt);
+  --color-as-brand-cobalt-hover: var(--as-brand-cobalt-hover);
+  --color-as-brand-cobalt-soft: var(--as-brand-cobalt-soft);
+  --color-as-brand-cobalt-muted: var(--as-brand-cobalt-muted);
+  --color-as-brand-cobalt-fg: var(--as-brand-cobalt-fg);
+  --color-as-footer-bg: var(--as-footer-bg);
+  --color-as-footer-fg: var(--as-footer-fg);
+  --color-as-footer-muted: var(--as-footer-muted);
+  --color-as-footer-btn-bg: var(--as-footer-btn-bg);
+  --color-as-footer-btn-fg: var(--as-footer-btn-fg);
+  --color-as-footer-wordmark: var(--as-footer-wordmark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-hand: var(--font-marker), cursive;
 }
 
 body {
