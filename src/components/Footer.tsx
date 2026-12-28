@@ -16,8 +16,8 @@ export function Footer() {
   return (
     <MotionConfig reducedMotion="user">
       <footer className="relative z-10 mt-auto w-full">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <div className="overflow-hidden rounded-3xl">
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+          <div className="overflow-hidden rounded-2xl sm:rounded-3xl">
             {/* Top Flame Artwork */}
             <div className="relative w-full overflow-hidden">
               <Image
@@ -31,7 +31,7 @@ export function Footer() {
             </div>
 
             {/* Solid Red Editorial Body */}
-            <div className="relative z-10 -mt-px bg-[#d0231e] px-6 pt-6 pb-7 text-[#fafaf9] sm:px-10 sm:pt-7 sm:pb-8">
+            <div className="relative z-10 -mt-px bg-[#d0231e] px-5 pt-5 pb-6 text-[#fafaf9] sm:px-10 sm:pt-7 sm:pb-8">
             {/* Upper Level: Statement + Left-Aligned Links */}
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
               <motion.div

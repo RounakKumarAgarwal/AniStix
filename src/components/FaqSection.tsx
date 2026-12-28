@@ -53,7 +53,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
     <MotionConfig reducedMotion="user">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         {/* Left Visual Column (~30%) */}
-        <div className="flex flex-col items-start lg:col-span-4">
+        <div className="flex flex-col items-center text-center lg:col-span-4 lg:items-start lg:text-left">
           <div className="relative">
             <h3 className="text-4xl font-black uppercase leading-[0.9] tracking-tighter text-as-text-strong sm:text-5xl">
               <span className="block">GOT</span>
@@ -126,7 +126,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-as-brand-cobalt ${
+                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-as-brand-cobalt sm:px-5 sm:py-4 ${
                     isOpen
                       ? "bg-as-brand-red text-white"
                       : "bg-transparent text-as-text-strong"
@@ -165,7 +165,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                       }}
                       className="overflow-hidden bg-as-surface in-[.dark]:bg-[#12121a]"
                     >
-                      <p className="px-5 py-4 pl-14 text-sm leading-relaxed text-as-text sm:pl-15">
+                      <p className="px-4 py-3.5 text-sm leading-relaxed text-as-text sm:px-5 sm:py-4 sm:pl-15">
                         {item.a}
                       </p>
                     </motion.div>

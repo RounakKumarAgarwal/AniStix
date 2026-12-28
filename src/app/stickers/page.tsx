@@ -38,30 +38,32 @@ export default function StickersPage() {
 
         <div className="flex flex-col gap-4 rounded-2xl border-2 border-as-line bg-as-surface px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <h1 className="inline-block rounded-lg bg-as-brand-red px-3.5 py-1 text-xl font-black tracking-tight uppercase text-white sm:text-2xl">
-              Sticker Collection
+            <h1 className="text-2xl font-black uppercase tracking-tight text-as-text-strong sm:text-3xl">
+              Sticker{" "}
+              <span className="relative inline-block text-as-brand-red">
+                Collection
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-0.5 h-1 rounded-full bg-as-brand-cobalt"
+                />
+              </span>
             </h1>
-            <p className="mt-2.5 text-xs text-as-text sm:text-sm">
+            <p className="mt-2 text-xs text-as-text sm:text-sm">
               Tap any sticker to customize size, background, or copy TSX / SVG.
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-3 self-start rounded-xl border border-as-line-faint bg-as-well/70 px-4 py-2.5 sm:self-auto">
-            <div className="text-center">
-              <div className="font-mono text-base font-bold text-as-brand-red">
-                62
-              </div>
-              <div className="text-[10px] font-medium uppercase tracking-wider text-as-text-faint">
+          <div className="flex shrink-0 items-center gap-2.5 self-start sm:self-auto">
+            <div className="flex items-baseline gap-1.5 rounded-xl border-2 border-[#121218] bg-as-brand-red px-3.5 py-2 text-white in-[.dark]:border-[#09090e]">
+              <span className="font-mono text-base font-black">62</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-white/95">
                 Stickers
-              </div>
+              </span>
             </div>
-            <div className="h-6 w-px bg-as-line-faint" aria-hidden="true" />
-            <div className="text-center">
-              <div className="font-mono text-base font-bold text-as-brand-cobalt">
-                7
-              </div>
-              <div className="text-[10px] font-medium uppercase tracking-wider text-as-text-faint">
+            <div className="flex items-baseline gap-1.5 rounded-xl border-2 border-[#121218] bg-as-brand-cobalt px-3.5 py-2 text-white in-[.dark]:border-[#09090e]">
+              <span className="font-mono text-base font-black">7</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-white/95">
                 Packs
-              </div>
+              </span>
             </div>
           </div>
         </div>

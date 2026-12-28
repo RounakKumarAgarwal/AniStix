@@ -66,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${permanentMarker.variable} h-full antialiased`}
     >
-      <body className="relative min-h-screen flex flex-col bg-as-canvas selection:bg-as-accent-soft selection:text-as-text-strong">
+      <body className="relative flex min-h-dvh flex-col bg-as-canvas selection:bg-as-accent-soft selection:text-as-text-strong">
         <Navbar />
         <main className="relative z-10 flex-1 flex flex-col">
           {children}

@@ -27,6 +27,11 @@ const SPRING = {
 
 const THEME_CHANGE_EVENT = "anistix-theme-change";
 
+const INK_BORDER = "border-[#121218] in-[.dark]:border-[#09090e]";
+
+const SWORD_STICKER_SHADOW =
+  "filter-[drop-shadow(1.5px_0_0_#fff)_drop-shadow(-1.5px_0_0_#fff)_drop-shadow(0_1.5px_0_#fff)_drop-shadow(0_-1.5px_0_#fff)_drop-shadow(0_4px_0_rgba(18,18,24,0.14))] in-[.dark]:filter-[drop-shadow(1.5px_0_0_rgba(226,232,240,0.38))_drop-shadow(-1.5px_0_0_rgba(226,232,240,0.38))_drop-shadow(0_1.5px_0_rgba(226,232,240,0.38))_drop-shadow(0_-1.5px_0_rgba(226,232,240,0.38))_drop-shadow(0_5px_0_rgba(0,0,0,0.55))]";
+
 function subscribeTheme(callback: () => void): () => void {
   window.addEventListener("storage", callback);
   window.addEventListener(THEME_CHANGE_EVENT, callback);
@@ -53,6 +58,67 @@ function formatStat(value: number | null): string {
     return `${(value / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
   }
   return String(value);
+}
+
+function usePackageStats() {
+  const [stats, setStats] = useState<{
+    stars: number | null;
+    downloads: number | null;
+  }>({ stars: null, downloads: null });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/stats", { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (data: { stars?: number | null; downloads?: number | null } | null) => {
+          if (!data) return;
+          setStats({
+            stars: typeof data.stars === "number" ? data.stars : null,
+            downloads:
+              typeof data.downloads === "number" ? data.downloads : null,
+          });
+        }
+      )
+      .catch(() => {
+        // Ignore abort / network errors gracefully
+      });
+    return () => controller.abort();
+  }, []);
+
+  return stats;
+}
+
+function GitHubIcon({ className = "size-4 shrink-0 fill-current" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  );
+}
+
+function SwordTip() {
+  return (
+    <svg
+      viewBox="0 0 36 40"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="-ml-px h-full w-6 shrink-0 sm:w-8"
+    >
+      <path
+        d="M0 1 Q18 1.5 34 20 Q18 38.5 0 39 Z"
+        className="fill-[#1d4ed8] in-[.dark]:fill-[#1e40af]"
+      />
+      <path d="M0 20 L34 20 Q18 38.5 0 39 Z" fill="rgba(0,0,0,0.14)" />
+      <path
+        d="M0 1 Q18 1.5 34 20 Q18 38.5 0 39"
+        fill="none"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        className="stroke-[#121218] in-[.dark]:stroke-[#09090e]"
+      />
+    </svg>
+  );
 }
 
 function MinimalThemeIconButton() {
@@ -123,35 +189,21 @@ function MinimalThemeIconButton() {
 
 export function Navbar() {
   const pathname = usePathname();
+  const stats = usePackageStats();
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [stats, setStats] = useState<{
-    stars: number | null;
-    downloads: number | null;
-  }>({ stars: null, downloads: null });
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/stats", { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (data: { stars?: number | null; downloads?: number | null } | null) => {
-          if (!data) return;
-          setStats({
-            stars: typeof data.stars === "number" ? data.stars : null,
-            downloads:
-              typeof data.downloads === "number" ? data.downloads : null,
-          });
-        }
-      )
-      .catch(() => {
-        // Ignore abort / network errors gracefully
-      });
-    return () => controller.abort();
-  }, []);
 
   const activeRouteHref =
     NAV_LINKS.find((item) => item.href === pathname)?.href ?? null;
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMobileOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -164,19 +216,20 @@ export function Navbar() {
             className="mx-auto flex max-w-240 items-center justify-between px-4 sm:px-6"
           >
             {/* Die-Cut Anime Sword Sticker Navbar */}
-            <div className="pointer-events-auto flex w-full items-center filter-[drop-shadow(1.5px_0_0_#fff)_drop-shadow(-1.5px_0_0_#fff)_drop-shadow(0_1.5px_0_#fff)_drop-shadow(0_-1.5px_0_#fff)_drop-shadow(0_4px_0_rgba(18,18,24,0.14))] in-[.dark]:filter-[drop-shadow(1.5px_0_0_rgba(226,232,240,0.38))_drop-shadow(-1.5px_0_0_rgba(226,232,240,0.38))_drop-shadow(0_1.5px_0_rgba(226,232,240,0.38))_drop-shadow(0_-1.5px_0_rgba(226,232,240,0.38))_drop-shadow(0_5px_0_rgba(0,0,0,0.55))]">
-              {/* Pommel: Rounded Decorative End Cap */}
+            <div className={`pointer-events-auto flex w-full items-center ${SWORD_STICKER_SHADOW}`}>
+              {/* Pommel */}
               <div
                 aria-hidden="true"
-                className="relative z-10 -mr-0.5 flex h-11.5 w-3.5 shrink-0 items-center justify-center rounded-l-full rounded-r-sm border-2 border-[#121218] bg-[#181822] sm:h-12.5 sm:w-4 in-[.dark]:border-[#09090e]"
+                className={`relative z-10 -mr-0.5 flex h-11.5 w-3.5 shrink-0 items-center justify-center rounded-l-full rounded-r-sm border-2 bg-[#181822] sm:h-12.5 sm:w-4 ${INK_BORDER}`}
               >
                 <span className="h-4 w-0.75 rounded-full bg-as-brand-red sm:h-4.5" />
               </div>
 
-              {/* Grip (Handle): Clean Black Handle with ANISTIX Logo */}
+              {/* Grip & Brand */}
               <Link
                 href="/"
-                className="group relative flex h-9 shrink-0 items-center gap-2 border-y-2 border-[#121218] bg-[#14141c] px-3 text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-as-brand-red sm:h-10 sm:px-4 in-[.dark]:border-[#09090e]"
+                onClick={() => setMobileOpen(false)}
+                className={`group relative flex h-9 shrink-0 items-center gap-2 border-y-2 bg-[#14141c] px-3 text-white focus-visible:outline-2 focus-visible:outline-offset-2px focus-visible:outline-as-brand-red sm:h-10 sm:px-4 ${INK_BORDER}`}
               >
                 <Image
                   src="/icon.svg"
@@ -190,18 +243,19 @@ export function Navbar() {
                 </span>
               </Link>
 
-              {/* Crossguard: Stylized Fiery-Red Guard Extending Above & Below */}
+              {/* Red Crossguard */}
               <div
                 aria-hidden="true"
-                className="relative z-20 -mx-px flex h-12.5 w-3 shrink-0 items-center justify-center overflow-hidden rounded-sm border-2 border-[#121218] bg-as-brand-red sm:h-13.5 sm:w-3.5 in-[.dark]:border-[#09090e]"
+                className={`relative z-20 -mx-px flex h-12.5 w-3 shrink-0 items-center justify-center overflow-hidden rounded-sm border-2 bg-as-brand-red sm:h-13.5 sm:w-3.5 ${INK_BORDER}`}
               >
                 <span className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-white/15" />
                 <span className="relative z-10 h-3 w-0.5 rounded-full bg-[#121218]/45" />
               </div>
 
-              {/* Blade: Straight Two-Tone Illustrated Silver Blade */}
-              <div className="relative flex h-9 flex-1 items-center justify-between overflow-hidden border-y-2 border-[#121218] bg-[#f1f5f9] px-2 sm:h-10 sm:justify-center sm:px-4 in-[.dark]:border-[#09090e] in-[.dark]:bg-[#272b3a]">
-                {/* Cel-shaded lower bevel half + center fuller line */}
+              {/* Two-Tone Silver Blade & Navigation */}
+              <div
+                className={`relative flex h-9 flex-1 items-center justify-between overflow-hidden border-y-2 bg-[#f1f5f9] px-2 sm:h-10 sm:justify-center sm:px-4 in-[.dark]:bg-[#272b3a] ${INK_BORDER}`}
+              >
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 border-t border-[#121218]/15 bg-[#dce4ef] in-[.dark]:border-white/12 in-[.dark]:bg-[#1c1f2b]"
@@ -213,10 +267,9 @@ export function Navbar() {
                   className="relative z-10 hidden items-center gap-1 sm:flex sm:gap-1.5"
                 >
                   {NAV_LINKS.map((link) => {
-                    const isCurrentRoute = activeRouteHref === link.href;
-                    const isHovered = hoveredHref === link.href;
                     const isHighlighted =
-                      isHovered || (!hoveredHref && isCurrentRoute);
+                      hoveredHref === link.href ||
+                      (!hoveredHref && activeRouteHref === link.href);
 
                     return (
                       <Link
@@ -233,7 +286,7 @@ export function Navbar() {
                           <motion.span
                             layoutId="nav-active-pill"
                             transition={SPRING}
-                            className="absolute inset-0 z-0 rounded-sm border border-[#121218]/80 bg-as-brand-red in-[.dark]:border-[#09090e]"
+                            className={`absolute inset-0 z-0 rounded-sm border bg-as-brand-red ${INK_BORDER}`}
                           />
                         )}
                         <span className="relative z-10">{link.label}</span>
@@ -242,13 +295,14 @@ export function Navbar() {
                   })}
                 </nav>
 
-                {/* Mobile Sword-Sticker Menu Trigger */}
+                {/* Mobile Menu Toggle */}
                 <button
                   type="button"
                   onClick={() => setMobileOpen((prev) => !prev)}
                   aria-expanded={mobileOpen}
+                  aria-controls="mobile-nav-drawer"
                   aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                  className="relative z-10 ml-auto inline-flex h-6.5 w-7.5 cursor-pointer items-center justify-center rounded-sm border border-[#121218] bg-as-brand-red text-white transition-transform active:scale-95 sm:hidden in-[.dark]:border-[#09090e]"
+                  className={`relative z-10 ml-auto inline-flex h-6.5 w-7.5 cursor-pointer items-center justify-center rounded-sm border bg-as-brand-red text-white transition-transform active:scale-95 sm:hidden ${INK_BORDER}`}
                 >
                   {mobileOpen ? (
                     <X className="size-3.5" />
@@ -258,75 +312,72 @@ export function Navbar() {
                 </button>
               </div>
 
-              {/* Royal Blue Blade Section & Symmetrical Tapered Sword Tip */}
+              {/* Royal Blue Stats, Theme Toggle & Sword Tip */}
               <div className="flex h-9 shrink-0 items-stretch sm:h-10">
-                <div className="relative flex items-center gap-2.5 overflow-hidden border-y-2 border-l-2 border-[#121218] bg-[#1d4ed8] pl-3 pr-2 text-white sm:gap-3 sm:pl-4 sm:pr-2.5 in-[.dark]:border-[#09090e] in-[.dark]:bg-[#1e40af]">
-                  {/* Matching cel-shaded lower bevel */}
+                <div
+                  className={`relative flex items-center gap-2.5 overflow-hidden border-y-2 border-l-2 bg-[#1d4ed8] pl-3 pr-2 text-white sm:gap-3 sm:pl-4 sm:pr-2.5 in-[.dark]:bg-[#1e40af] ${INK_BORDER}`}
+                >
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-black/12"
                   />
-              {/* GitHub Icon + Star Icon + Live Star Count */}
-              <motion.a
-                href="https://github.com/holyarsenic/AniStix"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub repository stars"
-                whileHover={{ y: -1 }}
-                transition={SPRING}
-                className="relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="size-4 shrink-0 fill-current text-white"
-                  aria-hidden="true"
-                >
-                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-                </svg>
-                <Star className="size-3 shrink-0 fill-white text-white" aria-hidden="true" />
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={stats.stars ?? "stars-loading"}
-                    initial={{ opacity: 0, y: 3 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -3 }}
-                    transition={{ duration: 0.18 }}
-                    className="font-mono text-xs font-bold text-white"
-                  >
-                    {formatStat(stats.stars)}
-                  </motion.span>
-                </AnimatePresence>
-              </motion.a>
 
-              <span
-                aria-hidden="true"
-                className="relative z-10 hidden h-4 w-px bg-white/25 md:inline-block"
-              />
-
-              {/* Cumulative npm Downloads */}
-              <motion.a
-                href="https://www.npmjs.com/package/anistix"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Total npm downloads"
-                whileHover={{ y: -1 }}
-                transition={SPRING}
-                className="relative z-10 hidden items-center gap-1.5 text-xs font-semibold text-white/95 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:inline-flex"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={stats.downloads ?? "dl-loading"}
-                    initial={{ opacity: 0, y: 3 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -3 }}
-                    transition={{ duration: 0.18 }}
-                    className="font-mono text-xs font-bold text-white"
+                  <motion.a
+                    href="https://github.com/holyarsenic/AniStix"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub repository stars"
+                    whileHover={{ y: -1 }}
+                    transition={SPRING}
+                    className="relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    {formatStat(stats.downloads)}
-                  </motion.span>
-                </AnimatePresence>
-                <span className="whitespace-nowrap">downloads</span>
-              </motion.a>
+                    <GitHubIcon />
+                    <Star
+                      className="size-3 shrink-0 fill-white text-white"
+                      aria-hidden="true"
+                    />
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={stats.stars ?? "stars-loading"}
+                        initial={{ opacity: 0, y: 3 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -3 }}
+                        transition={{ duration: 0.18 }}
+                        className="font-mono text-xs font-bold text-white"
+                      >
+                        {formatStat(stats.stars)}
+                      </motion.span>
+                    </AnimatePresence>
+                  </motion.a>
+
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 hidden h-4 w-px bg-white/25 md:inline-block"
+                  />
+
+                  <motion.a
+                    href="https://www.npmjs.com/package/anistix"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Total npm downloads"
+                    whileHover={{ y: -1 }}
+                    transition={SPRING}
+                    className="relative z-10 hidden items-center gap-1.5 text-xs font-semibold text-white/95 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:inline-flex"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={stats.downloads ?? "dl-loading"}
+                        initial={{ opacity: 0, y: 3 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -3 }}
+                        transition={{ duration: 0.18 }}
+                        className="font-mono text-xs font-bold text-white"
+                      >
+                        {formatStat(stats.downloads)}
+                      </motion.span>
+                    </AnimatePresence>
+                    <span className="whitespace-nowrap">downloads</span>
+                  </motion.a>
 
                   <span
                     aria-hidden="true"
@@ -337,62 +388,72 @@ export function Navbar() {
                   </div>
                 </div>
 
-                {/* Symmetrical Tapered Sword Tip */}
-                <svg
-                  viewBox="0 0 36 40"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="-ml-px h-full w-6 shrink-0 sm:w-8"
-                >
-                  <path
-                    d="M0 1 Q18 1.5 34 20 Q18 38.5 0 39 Z"
-                    className="fill-[#1d4ed8] in-[.dark]:fill-[#1e40af]"
-                  />
-                  <path
-                    d="M0 20 L34 20 Q18 38.5 0 39 Z"
-                    fill="rgba(0,0,0,0.14)"
-                  />
-                  <path
-                    d="M0 1 Q18 1.5 34 20 Q18 38.5 0 39"
-                    fill="none"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                    className="stroke-[#121218] in-[.dark]:stroke-[#09090e]"
-                  />
-                </svg>
+                <SwordTip />
               </div>
             </div>
           </motion.div>
 
-          {/* Mobile Drawer */}
+          {/* Responsive Mobile Dropdown */}
           <AnimatePresence>
             {mobileOpen && (
-              <motion.nav
-                aria-label="Mobile"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={SPRING}
-                className="pointer-events-auto mx-auto mt-2 flex max-w-240 flex-col gap-1 rounded-2xl border border-as-line/85 bg-as-surface p-2.5 sm:hidden in-[.dark]:border-white/12 in-[.dark]:bg-[#14141c]"
-              >
-                {NAV_LINKS.map((link) => {
-                  const isCurrentRoute = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                        isCurrentRoute
-                          ? "bg-as-brand-red/12 text-as-brand-red in-[.dark]:text-red-400"
-                          : "text-as-text-strong hover:bg-as-well in-[.dark]:hover:bg-white/5"
-                      }`}
+              <div className="mx-auto mt-2.5 max-w-240 px-4 sm:hidden">
+                <motion.nav
+                  id="mobile-nav-drawer"
+                  aria-label="Mobile"
+                  initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                  transition={SPRING}
+                  className={`pointer-events-auto flex flex-col gap-1.5 rounded-xl border-2 bg-[#f1f5f9] p-2.5 shadow-[0_4px_0_rgba(18,18,24,0.14)] in-[.dark]:bg-[#1c1f2b] in-[.dark]:shadow-[0_5px_0_rgba(0,0,0,0.45)] ${INK_BORDER}`}
+                >
+                  {NAV_LINKS.map((link) => {
+                    const isCurrentRoute = activeRouteHref === link.href;
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex items-center justify-between rounded-lg px-3.5 py-2 text-sm font-bold transition-colors ${
+                          isCurrentRoute
+                            ? `border bg-as-brand-red text-white ${INK_BORDER}`
+                            : "text-[#121218] hover:bg-[#dce4ef] in-[.dark]:text-white in-[.dark]:hover:bg-[#272b3a]"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <span aria-hidden="true" className="text-xs opacity-60">
+                          ↗
+                        </span>
+                      </Link>
+                    );
+                  })}
+
+                  <div className="mt-1 flex items-center justify-between border-t border-[#121218]/12 px-2 pt-2 text-xs font-semibold text-[#121218]/80 in-[.dark]:border-white/12 in-[.dark]:text-white/80">
+                    <a
+                      href="https://github.com/holyarsenic/AniStix"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:text-as-brand-red"
                     >
-                      {link.label}
-                    </Link>
-                  );
-                })}
-              </motion.nav>
+                      <GitHubIcon className="size-3.5 fill-current" />
+                      <span className="font-mono font-bold">
+                        {formatStat(stats.stars)}
+                      </span>
+                      <span>stars</span>
+                    </a>
+                    <a
+                      href="https://www.npmjs.com/package/anistix"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-[#1d4ed8] in-[.dark]:hover:text-blue-400"
+                    >
+                      <span className="font-mono font-bold">
+                        {formatStat(stats.downloads)}
+                      </span>
+                      <span>downloads</span>
+                    </a>
+                  </div>
+                </motion.nav>
+              </div>
             )}
           </AnimatePresence>
         </header>

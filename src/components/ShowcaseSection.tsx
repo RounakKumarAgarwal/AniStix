@@ -216,7 +216,7 @@ function StickerNode({ sticker }: { sticker: OrganicSticker }) {
         rotate: sticker.hoverRotate,
         transition: SPRING,
       }}
-      className={`pointer-events-auto absolute z-10 cursor-pointer select-none ${sticker.positionClass}`}
+      className={`pointer-events-auto absolute z-10 origin-center scale-65 cursor-pointer select-none sm:scale-90 lg:scale-100 ${sticker.positionClass}`}
     >
       <StickerComp size={sticker.size} aria-label={sticker.name} />
     </motion.div>
@@ -226,8 +226,8 @@ function StickerNode({ sticker }: { sticker: OrganicSticker }) {
 export function ShowcaseSection() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden pt-20 pb-12 text-as-text-strong sm:pt-24 sm:pb-14">
-        <div className="relative mx-auto flex min-h-135 max-w-5xl items-center justify-center px-4 sm:min-h-145 sm:px-6">
+      <section className="relative overflow-hidden pt-14 pb-10 text-as-text-strong sm:pt-24 sm:pb-14">
+        <div className="relative mx-auto flex min-h-112 max-w-5xl items-center justify-center px-4 sm:min-h-145 sm:px-6">
           {/* Organic Surrounding Stickers */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {ORGANIC_STICKERS.map((sticker) => (
@@ -331,7 +331,7 @@ export function ShowcaseSection() {
             <div className="mb-10 inline-flex items-center gap-1.5 font-hand text-xl text-as-brand-red -rotate-3 sm:mb-14 sm:translate-x-10 sm:text-2xl">
               <span>BORING UI? NEVER!</span>
             </div>
-            <h2 className="text-5xl font-black uppercase leading-[0.86] tracking-tighter text-as-text-strong sm:text-7xl md:text-8xl">
+            <h2 className="text-[2.65rem] font-black uppercase leading-[0.86] tracking-tighter text-as-text-strong sm:text-7xl md:text-8xl">
               <motion.span
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}

@@ -38,7 +38,7 @@ export function HeroSection() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden text-as-text-strong">
+      <section className="relative flex min-h-dvh flex-col justify-center overflow-hidden text-as-text-strong">
         {/* Thin Red & Blue Diagonal Accents */}
         <div
           aria-hidden="true"
@@ -73,19 +73,19 @@ export function HeroSection() {
           </svg>
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 pt-24 pb-12 text-center sm:px-6 sm:pt-28 sm:pb-16">
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 pt-20 pb-12 text-center sm:px-6 sm:pt-24 sm:pb-16">
           {/* Main Artwork + Static Surrounding Stickers */}
           <div className="relative w-full max-w-4xl">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-2 -top-5 z-20 -rotate-12 scale-75 sm:left-3 sm:-top-6 sm:scale-90 md:scale-100"
+              className="pointer-events-none absolute -left-1 -top-3 z-20 -rotate-12 scale-65 sm:left-3 sm:-top-6 sm:scale-90 md:scale-100"
             >
               <NahLarp size={102} />
             </div>
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-2 -top-4 z-20 rotate-12 scale-75 sm:right-4 sm:-top-5 sm:scale-90 md:scale-100"
+              className="pointer-events-none absolute -right-1 -top-3 z-20 rotate-12 scale-65 sm:right-4 sm:-top-5 sm:scale-90 md:scale-100"
             >
               <Buffering size={98} />
             </div>
@@ -113,7 +113,7 @@ export function HeroSection() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-2 -bottom-5 z-20 -rotate-7 scale-75 sm:right-8 sm:-bottom-6 sm:scale-90 md:scale-100"
+              className="pointer-events-none absolute right-1 -bottom-4 z-20 -rotate-7 scale-65 sm:right-8 sm:-bottom-6 sm:scale-90 md:scale-100"
             >
               <NoodlePanic size={100} />
             </div>
@@ -161,12 +161,12 @@ export function HeroSection() {
           </p>
 
           {/* OS-Style Action Buttons */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-7 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-4">
             <Link
               href="/stickers"
               onMouseEnter={() => setBtnHovered(true)}
               onMouseLeave={() => setBtnHovered(false)}
-              className="group relative inline-flex h-10 items-center justify-center gap-2.5 overflow-visible rounded-xl border border-black/20 bg-as-brand-red px-5 text-xs font-extrabold uppercase tracking-wider text-white transition-[background-color,transform] duration-150 hover:bg-as-brand-red-hover active:scale-97 in-[.dark]:border-white/20"
+              className="group relative inline-flex h-10 w-full items-center justify-center gap-2.5 overflow-visible rounded-xl border border-black/20 bg-as-brand-red px-5 text-xs font-extrabold uppercase tracking-wider text-white transition-[background-color,transform] duration-150 hover:bg-as-brand-red-hover active:scale-97 sm:w-auto in-[.dark]:border-white/20"
             >
               {/* Hand-drawn anime burst doodle on top-left corner */}
               <motion.svg
@@ -237,7 +237,7 @@ export function HeroSection() {
             <button
               type="button"
               onClick={handleCopyCommand}
-              className="group relative inline-flex h-10 cursor-pointer items-center gap-2.5 overflow-hidden rounded-xl border-2 border-[#09090b] bg-transparent px-4 font-mono text-xs font-bold text-as-text-strong transition-colors duration-150 hover:border-as-brand-cobalt active:scale-97 in-[.dark]:border-white/25"
+              className="group relative inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-xl border-2 border-[#09090b] bg-transparent px-4 font-mono text-xs font-bold text-as-text-strong transition-colors duration-150 hover:border-as-brand-cobalt active:scale-97 sm:w-auto in-[.dark]:border-white/25"
             >
               <span className="text-as-brand-cobalt transition-transform duration-150 group-hover:translate-x-0.5">
                 $

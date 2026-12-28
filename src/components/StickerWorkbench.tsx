@@ -406,7 +406,7 @@ export function StickerWorkbench() {
           onClick={() => setIsPreviewOpen(false)}
         >
           <div
-            className="as-modal-in max-h-[calc(100vh-5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border border-as-line-faint bg-as-surface p-5 sm:p-6"
+            className="as-modal-in max-h-[calc(100dvh-5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border border-as-line-faint bg-as-surface p-5 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-5 flex items-center justify-between">
