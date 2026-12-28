@@ -12,28 +12,12 @@ import {
   NahLarp,
   NoodlePanic,
 } from "anistix";
-import { MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 
 export function HeroSection() {
   const [copied, setCopied] = useState(false);
-  const [pupil, setPupil] = useState({ x: 0, y: 0 });
-  const eyesRef = useRef<HTMLSpanElement>(null);
+  const [btnHovered, setBtnHovered] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    function onMove(e: PointerEvent) {
-      const rect = eyesRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
-      const dist = Math.min(3.5, Math.hypot(e.clientX - cx, e.clientY - cy) / 40);
-      setPupil({ x: Math.cos(angle) * dist, y: Math.sin(angle) * dist });
-    }
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
-  }, []);
 
   useEffect(() => {
     return () => {
@@ -180,42 +164,103 @@ export function HeroSection() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/stickers"
-              className="group inline-flex h-10 items-center justify-center gap-2.5 rounded-lg border border-black/25 bg-as-brand-red px-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.12)] transition-[background-color,transform] duration-150 hover:bg-as-brand-red-hover active:scale-97 in-[.dark]:border-white/20"
+              onMouseEnter={() => setBtnHovered(true)}
+              onMouseLeave={() => setBtnHovered(false)}
+              className="group relative inline-flex h-10 items-center justify-center gap-2.5 overflow-visible rounded-xl border border-black/20 bg-as-brand-red px-5 text-xs font-extrabold uppercase tracking-wider text-white transition-[background-color,transform] duration-150 hover:bg-as-brand-red-hover active:scale-97 in-[.dark]:border-white/20"
             >
-              <span>Browse 62 Stickers</span>
-              <span
-                ref={eyesRef}
+              {/* Hand-drawn anime burst doodle on top-left corner */}
+              <motion.svg
+                viewBox="0 0 24 24"
                 aria-hidden="true"
-                className="inline-flex items-center gap-1"
+                animate={{
+                  scale: btnHovered ? 1.25 : [1, 1.12, 1],
+                  rotate: btnHovered ? -14 : [-6, 4, -6],
+                }}
+                transition={
+                  btnHovered
+                    ? { type: "spring", stiffness: 380, damping: 16 }
+                    : { repeat: Infinity, duration: 2.4, ease: "easeInOut" }
+                }
+                className="pointer-events-none absolute -top-2.5 -left-2.5 size-5 stroke-as-brand-cobalt"
+                fill="none"
+                strokeWidth="2.8"
+                strokeLinecap="round"
               >
-                {[0, 1].map((eye) => (
-                  <span
-                    key={eye}
-                    className="relative flex size-5 items-center justify-center rounded-full bg-white"
-                  >
-                    <span
-                      style={{
-                        transform: `translate(${pupil.x}px, ${pupil.y}px)`,
-                      }}
-                      className="size-2.5 rounded-full bg-[#09090b] transition-transform duration-75 ease-out"
-                    />
-                  </span>
-                ))}
+                <path d="M5 12L2 9M10 6L9 2M15 8L18 5" />
+              </motion.svg>
+
+              <span className="relative z-10">Browse 62 Stickers</span>
+
+              {/* Animated hand-drawn comic stars */}
+              <span
+                aria-hidden="true"
+                className="relative z-10 inline-flex items-center gap-0.5"
+              >
+                <motion.svg
+                  viewBox="0 0 24 24"
+                  animate={{
+                    rotate: btnHovered ? 90 : [0, 18, 0],
+                    scale: btnHovered ? 1.2 : [1, 1.12, 1],
+                  }}
+                  transition={
+                    btnHovered
+                      ? { type: "spring", stiffness: 360, damping: 18 }
+                      : { repeat: Infinity, duration: 2.6, ease: "easeInOut" }
+                  }
+                  className="size-3.5 fill-white"
+                >
+                  <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
+                </motion.svg>
+                <motion.svg
+                  viewBox="0 0 24 24"
+                  animate={{
+                    rotate: btnHovered ? -90 : [0, -20, 0],
+                    scale: btnHovered ? 1.15 : [0.85, 1.05, 0.85],
+                  }}
+                  transition={
+                    btnHovered
+                      ? { type: "spring", stiffness: 360, damping: 18 }
+                      : {
+                          repeat: Infinity,
+                          duration: 2.6,
+                          delay: 0.4,
+                          ease: "easeInOut",
+                        }
+                  }
+                  className="size-2.5 fill-white/90"
+                >
+                  <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
+                </motion.svg>
               </span>
             </Link>
 
             <button
               type="button"
               onClick={handleCopyCommand}
-              className="group inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-as-line bg-as-surface px-4 font-mono text-xs font-bold text-as-text-strong shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_1px_2px_rgba(0,0,0,0.06)] transition-[border-color,color,transform] duration-150 hover:border-as-brand-cobalt hover:text-as-brand-cobalt active:scale-97 in-[.dark]:border-white/15 in-[.dark]:bg-[#161620] in-[.dark]:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              className="group relative inline-flex h-10 cursor-pointer items-center gap-2.5 overflow-hidden rounded-xl border-2 border-[#09090b] bg-transparent px-4 font-mono text-xs font-bold text-as-text-strong transition-colors duration-150 hover:border-as-brand-cobalt active:scale-97 in-[.dark]:border-white/25"
             >
-              <span className="text-as-brand-cobalt">$</span>
+              <span className="text-as-brand-cobalt transition-transform duration-150 group-hover:translate-x-0.5">
+                $
+              </span>
               <span>pnpm add anistix</span>
-              {copied ? (
-                <Check className="size-3.5 text-emerald-500" />
-              ) : (
-                <Copy className="size-3.5 text-as-text-faint transition-colors group-hover:text-as-brand-cobalt" />
-              )}
+              <Copy className="size-3.5 text-as-text-faint transition-transform duration-150 group-hover:scale-110 group-hover:text-as-brand-cobalt" />
+
+              {/* Crisp solid electric-blue slide-up confirmation (never changes button size) */}
+              <AnimatePresence>
+                {copied && (
+                  <motion.span
+                    key="copied-overlay"
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    exit={{ y: "-100%" }}
+                    transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                    className="absolute inset-0 z-10 flex items-center justify-center gap-1.5 bg-as-brand-cobalt text-white"
+                  >
+                    <Check className="size-3.5" strokeWidth={2.5} />
+                    <span>Copied</span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
           </div>
         </div>

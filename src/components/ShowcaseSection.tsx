@@ -235,11 +235,39 @@ export function ShowcaseSection() {
             ))}
           </div>
 
-          {/* Secondary Handwritten Cartoon Annotations */}
+          {/* Secondary Handwritten Cartoon Annotations (no backgrounds) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-15 hidden lg:block"
           >
+            {/* Blue annotation near upper-left pointing up-left toward Ryujin / CinderEdge */}
+            <div className="absolute left-[13%] top-[20%] flex items-center gap-1 font-hand text-base text-as-brand-cobalt -rotate-4 in-[.dark]:text-blue-400">
+              <svg
+                viewBox="0 0 36 22"
+                className="h-4 w-7 stroke-as-brand-cobalt in-[.dark]:stroke-blue-400"
+                fill="none"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <motion.path
+                  d="M32 17C20 14 10 9 4 4"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.4, delay: 0.2 }}
+                />
+                <motion.path
+                  d="M11 3L3 3L5 11"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.2, delay: 0.5 }}
+                />
+              </svg>
+              <span>Crisp outlines!</span>
+            </div>
+
             {/* Blue annotation near lower-left pointing toward Fenrir */}
             <div className="absolute bottom-[25%] left-[21%] flex items-center gap-1 font-hand text-base text-as-brand-cobalt rotate-3 in-[.dark]:text-blue-400">
               <svg
@@ -266,6 +294,34 @@ export function ShowcaseSection() {
                 />
               </svg>
               <span>Cool right?</span>
+            </div>
+
+            {/* Red annotation near lower-right pointing down-right toward ZombieSnarl */}
+            <div className="absolute bottom-[24%] right-[20%] flex items-center gap-1 font-hand text-base text-as-brand-red -rotate-3">
+              <span>Pure chaos!</span>
+              <svg
+                viewBox="0 0 38 26"
+                className="h-5 w-8 stroke-as-brand-red"
+                fill="none"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <motion.path
+                  d="M4 6C16 10 26 16 33 21"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.45, delay: 0.25 }}
+                />
+                <motion.path
+                  d="M25 21L34 22L34 13"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.25, delay: 0.55 }}
+                />
+              </svg>
             </div>
           </div>
 
