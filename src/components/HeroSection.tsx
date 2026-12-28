@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import {
   Akari,
   AshenVow,
@@ -16,7 +16,24 @@ import { MotionConfig, motion } from "motion/react";
 
 export function HeroSection() {
   const [copied, setCopied] = useState(false);
+  const [pupil, setPupil] = useState({ x: 0, y: 0 });
+  const eyesRef = useRef<HTMLSpanElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function onMove(e: PointerEvent) {
+      const rect = eyesRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const angle = Math.atan2(e.clientY - cy, e.clientX - cx);
+      const dist = Math.min(3.5, Math.hypot(e.clientX - cx, e.clientY - cy) / 40);
+      setPupil({ x: Math.cos(angle) * dist, y: Math.sin(angle) * dist });
+    }
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -163,10 +180,28 @@ export function HeroSection() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/stickers"
-              className="group inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-black/25 bg-as-brand-red px-5 text-xs font-extrabold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.12)] transition-[background-color,transform] duration-150 hover:bg-as-brand-red-hover active:scale-97 in-[.dark]:border-white/20"
+              className="group inline-flex h-10 items-center justify-center gap-2.5 rounded-lg border border-black/25 bg-as-brand-red px-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_1px_2px_rgba(0,0,0,0.12)] transition-[background-color,transform] duration-150 hover:bg-as-brand-red-hover active:scale-97 in-[.dark]:border-white/20"
             >
               <span>Browse 62 Stickers</span>
-              <ArrowUpRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span
+                ref={eyesRef}
+                aria-hidden="true"
+                className="inline-flex items-center gap-1"
+              >
+                {[0, 1].map((eye) => (
+                  <span
+                    key={eye}
+                    className="relative flex size-5 items-center justify-center rounded-full bg-white"
+                  >
+                    <span
+                      style={{
+                        transform: `translate(${pupil.x}px, ${pupil.y}px)`,
+                      }}
+                      className="size-2.5 rounded-full bg-[#09090b] transition-transform duration-75 ease-out"
+                    />
+                  </span>
+                ))}
+              </span>
             </Link>
 
             <button
