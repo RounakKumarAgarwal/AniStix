@@ -81,7 +81,7 @@ function MinimalThemeIconButton() {
       whileHover={{ scale: 1.08, rotate: dark ? -14 : 14 }}
       whileTap={{ scale: 0.92 }}
       transition={SPRING}
-      className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-as-surface text-as-text-strong transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white in-[.dark]:bg-[#14141c] in-[.dark]:text-white"
+      className="flex size-6.5 shrink-0 cursor-pointer items-center justify-center rounded-md bg-white/14 text-white transition-colors hover:bg-white/24 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <AnimatePresence mode="wait" initial={false}>
         {dark ? (
@@ -161,73 +161,111 @@ export function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={SPRING}
-            className="mx-auto flex max-w-5xl items-center justify-center gap-2.5 px-4 sm:gap-3 sm:px-6"
+            className="mx-auto flex max-w-240 items-center justify-between px-4 sm:px-6"
           >
-            {/* First Section: Sculpted Monochrome Brand flowing into Solid Red Nav */}
-            <div className="pointer-events-auto flex h-10 items-stretch overflow-hidden rounded-tl-[18px] rounded-bl-[8px] rounded-tr-[8px] rounded-br-[18px] bg-as-surface text-as-text-strong sm:h-11 in-[.dark]:bg-[#14141c] in-[.dark]:text-white">
+            {/* Die-Cut Anime Sword Sticker Navbar */}
+            <div className="pointer-events-auto flex w-full items-center filter-[drop-shadow(1.5px_0_0_#fff)_drop-shadow(-1.5px_0_0_#fff)_drop-shadow(0_1.5px_0_#fff)_drop-shadow(0_-1.5px_0_#fff)_drop-shadow(0_4px_0_rgba(18,18,24,0.14))] in-[.dark]:filter-[drop-shadow(1.5px_0_0_rgba(226,232,240,0.38))_drop-shadow(-1.5px_0_0_rgba(226,232,240,0.38))_drop-shadow(0_1.5px_0_rgba(226,232,240,0.38))_drop-shadow(0_-1.5px_0_rgba(226,232,240,0.38))_drop-shadow(0_5px_0_rgba(0,0,0,0.55))]">
+              {/* Pommel: Rounded Decorative End Cap */}
+              <div
+                aria-hidden="true"
+                className="relative z-10 -mr-0.5 flex h-11.5 w-3.5 shrink-0 items-center justify-center rounded-l-full rounded-r-sm border-2 border-[#121218] bg-[#181822] sm:h-12.5 sm:w-4 in-[.dark]:border-[#09090e]"
+              >
+                <span className="h-4 w-0.75 rounded-full bg-as-brand-red sm:h-4.5" />
+              </div>
+
+              {/* Grip (Handle): Clean Black Handle with ANISTIX Logo */}
               <Link
                 href="/"
-                className="group flex shrink-0 items-center gap-2 pl-3.5 pr-4 text-as-text-strong focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-as-brand-red sm:pl-4 sm:pr-5 in-[.dark]:text-white"
+                className="group relative flex h-9 shrink-0 items-center gap-2 border-y-2 border-[#121218] bg-[#14141c] px-3 text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-as-brand-red sm:h-10 sm:px-4 in-[.dark]:border-[#09090e]"
               >
                 <Image
                   src="/icon.svg"
                   alt="AniStix logo"
-                  width={20}
-                  height={20}
-                  className="size-5 rounded-xs transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none"
+                  width={18}
+                  height={18}
+                  className="size-4.5 rounded-xs transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none"
                 />
                 <span className="text-[13px] font-black uppercase tracking-tight">
                   AniStix
                 </span>
               </Link>
 
-              <nav
-                aria-label="Primary"
-                onMouseLeave={() => setHoveredHref(null)}
-                className="hidden items-center gap-1 rounded-tl-[22px] rounded-bl-[4px] bg-as-brand-red pl-4 pr-2.5 text-white sm:flex sm:gap-1 sm:pl-4.5 sm:pr-3"
+              {/* Crossguard: Stylized Fiery-Red Guard Extending Above & Below */}
+              <div
+                aria-hidden="true"
+                className="relative z-20 -mx-px flex h-12.5 w-3 shrink-0 items-center justify-center overflow-hidden rounded-sm border-2 border-[#121218] bg-as-brand-red sm:h-13.5 sm:w-3.5 in-[.dark]:border-[#09090e]"
               >
-                {NAV_LINKS.map((link) => {
-                  const isCurrentRoute = activeRouteHref === link.href;
-                  const isHovered = hoveredHref === link.href;
-                  const isHighlighted = isHovered || (!hoveredHref && isCurrentRoute);
+                <span className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-white/15" />
+                <span className="relative z-10 h-3 w-0.5 rounded-full bg-[#121218]/45" />
+              </div>
 
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onMouseEnter={() => setHoveredHref(link.href)}
-                      className="relative flex h-7 items-center px-3 text-[13px] font-semibold tracking-normal text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    >
-                      {isHighlighted && (
-                        <motion.span
-                          layoutId="nav-active-pill"
-                          transition={SPRING}
-                          className="absolute inset-0 z-0 rounded-tl-[10px] rounded-br-[10px] rounded-tr-[4px] rounded-bl-[4px] bg-black/22"
-                        />
-                      )}
-                      <span className="relative z-10">{link.label}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
+              {/* Blade: Straight Two-Tone Illustrated Silver Blade */}
+              <div className="relative flex h-9 flex-1 items-center justify-between overflow-hidden border-y-2 border-[#121218] bg-[#f1f5f9] px-2 sm:h-10 sm:justify-center sm:px-4 in-[.dark]:border-[#09090e] in-[.dark]:bg-[#272b3a]">
+                {/* Cel-shaded lower bevel half + center fuller line */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 border-t border-[#121218]/15 bg-[#dce4ef] in-[.dark]:border-white/12 in-[.dark]:bg-[#1c1f2b]"
+                />
 
-              <button
-                type="button"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-expanded={mobileOpen}
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                className="my-auto mr-1.5 inline-flex size-7 cursor-pointer items-center justify-center rounded-tl-[8px] rounded-br-[8px] rounded-tr-[4px] rounded-bl-[4px] bg-as-brand-red text-white sm:hidden"
-              >
-                {mobileOpen ? (
-                  <X className="size-3.5" />
-                ) : (
-                  <Menu className="size-3.5" />
-                )}
-              </button>
-            </div>
+                <nav
+                  aria-label="Primary"
+                  onMouseLeave={() => setHoveredHref(null)}
+                  className="relative z-10 hidden items-center gap-1 sm:flex sm:gap-1.5"
+                >
+                  {NAV_LINKS.map((link) => {
+                    const isCurrentRoute = activeRouteHref === link.href;
+                    const isHovered = hoveredHref === link.href;
+                    const isHighlighted =
+                      isHovered || (!hoveredHref && isCurrentRoute);
 
-            {/* Second Section: Complementary Sculpted Electric-Blue Stats & Theme Toggle */}
-            <div className="pointer-events-auto flex h-10 shrink-0 items-center gap-3 rounded-tl-[8px] rounded-br-[18px] rounded-tr-[18px] rounded-bl-[8px] bg-as-brand-cobalt pl-3.5 pr-2 text-white sm:h-11 sm:gap-3.5 sm:pl-4 sm:pr-2">
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onMouseEnter={() => setHoveredHref(link.href)}
+                        className={`relative flex h-6.5 items-center px-3 text-[13px] font-bold tracking-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-red ${
+                          isHighlighted
+                            ? "text-white"
+                            : "text-[#121218] hover:text-as-brand-red in-[.dark]:text-white/95"
+                        }`}
+                      >
+                        {isHighlighted && (
+                          <motion.span
+                            layoutId="nav-active-pill"
+                            transition={SPRING}
+                            className="absolute inset-0 z-0 rounded-sm border border-[#121218]/80 bg-as-brand-red in-[.dark]:border-[#09090e]"
+                          />
+                        )}
+                        <span className="relative z-10">{link.label}</span>
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                {/* Mobile Sword-Sticker Menu Trigger */}
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen((prev) => !prev)}
+                  aria-expanded={mobileOpen}
+                  aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                  className="relative z-10 ml-auto inline-flex h-6.5 w-7.5 cursor-pointer items-center justify-center rounded-sm border border-[#121218] bg-as-brand-red text-white transition-transform active:scale-95 sm:hidden in-[.dark]:border-[#09090e]"
+                >
+                  {mobileOpen ? (
+                    <X className="size-3.5" />
+                  ) : (
+                    <Menu className="size-3.5" />
+                  )}
+                </button>
+              </div>
+
+              {/* Royal Blue Blade Section & Symmetrical Tapered Sword Tip */}
+              <div className="flex h-9 shrink-0 items-stretch sm:h-10">
+                <div className="relative flex items-center gap-2.5 overflow-hidden border-y-2 border-l-2 border-[#121218] bg-[#1d4ed8] pl-3 pr-2 text-white sm:gap-3 sm:pl-4 sm:pr-2.5 in-[.dark]:border-[#09090e] in-[.dark]:bg-[#1e40af]">
+                  {/* Matching cel-shaded lower bevel */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-black/12"
+                  />
               {/* GitHub Icon + Star Icon + Live Star Count */}
               <motion.a
                 href="https://github.com/holyarsenic/AniStix"
@@ -236,7 +274,7 @@ export function Navbar() {
                 aria-label="GitHub repository stars"
                 whileHover={{ y: -1 }}
                 transition={SPRING}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -262,7 +300,7 @@ export function Navbar() {
 
               <span
                 aria-hidden="true"
-                className="hidden h-4 w-px bg-white/25 md:inline-block"
+                className="relative z-10 hidden h-4 w-px bg-white/25 md:inline-block"
               />
 
               {/* Cumulative npm Downloads */}
@@ -273,7 +311,7 @@ export function Navbar() {
                 aria-label="Total npm downloads"
                 whileHover={{ y: -1 }}
                 transition={SPRING}
-                className="hidden items-center gap-1.5 text-xs font-semibold text-white/95 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:inline-flex"
+                className="relative z-10 hidden items-center gap-1.5 text-xs font-semibold text-white/95 transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:inline-flex"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
@@ -290,7 +328,39 @@ export function Navbar() {
                 <span className="whitespace-nowrap">downloads</span>
               </motion.a>
 
-              <MinimalThemeIconButton />
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 h-3.5 w-px bg-white/25"
+                  />
+                  <div className="relative z-10">
+                    <MinimalThemeIconButton />
+                  </div>
+                </div>
+
+                {/* Symmetrical Tapered Sword Tip */}
+                <svg
+                  viewBox="0 0 36 40"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="-ml-px h-full w-6 shrink-0 sm:w-8"
+                >
+                  <path
+                    d="M0 1 Q18 1.5 34 20 Q18 38.5 0 39 Z"
+                    className="fill-[#1d4ed8] in-[.dark]:fill-[#1e40af]"
+                  />
+                  <path
+                    d="M0 20 L34 20 Q18 38.5 0 39 Z"
+                    fill="rgba(0,0,0,0.14)"
+                  />
+                  <path
+                    d="M0 1 Q18 1.5 34 20 Q18 38.5 0 39"
+                    fill="none"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                    className="stroke-[#121218] in-[.dark]:stroke-[#09090e]"
+                  />
+                </svg>
+              </div>
             </div>
           </motion.div>
 
@@ -303,7 +373,7 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={SPRING}
-                className="pointer-events-auto mx-auto mt-2 flex max-w-5xl flex-col gap-1 rounded-3xl border border-as-line/85 bg-as-surface p-2.5 sm:hidden in-[.dark]:border-white/12 in-[.dark]:bg-[#14141c]"
+                className="pointer-events-auto mx-auto mt-2 flex max-w-240 flex-col gap-1 rounded-2xl border border-as-line/85 bg-as-surface p-2.5 sm:hidden in-[.dark]:border-white/12 in-[.dark]:bg-[#14141c]"
               >
                 {NAV_LINKS.map((link) => {
                   const isCurrentRoute = pathname === link.href;

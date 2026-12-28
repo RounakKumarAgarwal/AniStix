@@ -1,6 +1,27 @@
+import type { Metadata } from "next";
 import { FaqSection } from "@/components/FaqSection";
 import { HeroSection } from "@/components/HeroSection";
 import { ShowcaseSection } from "@/components/ShowcaseSection";
+
+export const metadata: Metadata = {
+  title: "AniStix | Expressive Anime & Y2K Stickers for React",
+  description:
+    "Drop 62 expressive anime, manga, and Y2K streetwear stickers directly into React and Next.js. Tree-shakeable ESM components with live TSX copy and SVG export.",
+  keywords: [
+    "AniStix",
+    "anime stickers for React",
+    "y2k stickers",
+    "manga ui",
+    "react sticker components",
+    "nextjs svg stickers",
+    "streetwear web design",
+  ],
+  openGraph: {
+    title: "AniStix | Expressive Anime & Y2K Stickers for React",
+    description:
+      "Drop 62 expressive anime, manga, and Y2K streetwear stickers directly into React and Next.js.",
+  },
+};
 
 const FAQS = [
   {

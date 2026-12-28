@@ -21,9 +21,43 @@ const permanentMarker = Permanent_Marker({
 });
 
 export const metadata: Metadata = {
-  title: "AniStix — Anime Stickers for React",
+  title: {
+    default: "AniStix | Anime & Y2K Stickers for React",
+    template: "%s | AniStix",
+  },
   description:
-    "Open-source anime sticker library for React and Next.js. Browse, preview, copy TSX, or download SVGs.",
+    "Open-source anime, manga, and Y2K sticker library for React and Next.js. Import 62 expressive, tree-shakeable sticker components, customize them live, copy TSX, or export SVG.",
+  applicationName: "AniStix",
+  keywords: [
+    "AniStix",
+    "anime stickers",
+    "y2k stickers",
+    "manga stickers",
+    "react stickers",
+    "nextjs stickers",
+    "streetwear ui",
+    "svg stickers",
+    "react component library",
+    "developer stickers",
+    "halftone",
+    "open source",
+  ],
+  authors: [{ name: "holyarsenic", url: "https://github.com/holyarsenic" }],
+  creator: "holyarsenic",
+  openGraph: {
+    type: "website",
+    siteName: "AniStix",
+    title: "AniStix | Anime & Y2K Stickers for React",
+    description:
+      "Open-source anime, manga, and Y2K sticker library for React and Next.js. 62 expressive stickers ready to copy as TSX or export as SVG.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AniStix | Anime & Y2K Stickers for React",
+    description:
+      "Open-source anime, manga, and Y2K sticker library for React and Next.js.",
+    creator: "@holyarsenic",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -261,9 +261,9 @@ export function StickerWorkbench() {
         type="button"
         onClick={() => openPreview(sticker.id)}
         aria-label={`Customize ${sticker.name}`}
-        className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-as-canvas transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer ${
+        className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-as-canvas transition-all duration-150 hover:-translate-y-0.5 hover:border-as-brand-red cursor-pointer ${
           isSelected && isPreviewOpen
-            ? "border-as-text-strong"
+            ? "border-as-brand-red"
             : "border-as-line-faint"
         }`}
       >
@@ -309,7 +309,7 @@ export function StickerWorkbench() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search stickers by name, pack, or keyword..."
               aria-label="Search stickers"
-              className="h-9 w-full rounded-xl border border-as-line-faint bg-as-canvas pl-9 pr-3 text-xs text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-accent"
+              className="h-9 w-full rounded-xl border border-as-line-faint bg-as-canvas pl-9 pr-3 text-xs text-as-text-strong placeholder:text-as-text-faint focus:outline-2 focus:outline-offset-1 focus:outline-as-brand-cobalt"
             />
           </div>
           <span className="shrink-0 px-1 font-mono text-[11px] text-as-text-faint">
@@ -331,10 +331,10 @@ export function StickerWorkbench() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActivePack(pack.id)}
-                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tracking-tight whitespace-nowrap cursor-pointer ${
+                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tracking-tight whitespace-nowrap transition-colors cursor-pointer ${
                   active
-                    ? "border-as-accent bg-as-accent text-as-accent-text"
-                    : "border-transparent bg-as-well/60 text-as-text"
+                    ? "border-as-brand-red bg-as-brand-red text-white"
+                    : "border-transparent bg-as-well/60 text-as-text hover:border-as-brand-cobalt/40 hover:text-as-text-strong"
                 }`}
               >
                 <span>{pack.label}</span>
@@ -359,22 +359,14 @@ export function StickerWorkbench() {
               return (
                 <div key={section.id}>
                   <div
-                    className={`mb-7 flex items-center justify-between rounded-xl border border-as-line-faint px-4 py-2.5 ${
-                      isDark
-                        ? "bg-as-accent text-as-accent-text"
-                        : "bg-as-chrome text-as-text-strong"
+                    className={`mb-7 flex items-center justify-between rounded-xl px-4 py-2.5 text-white ${
+                      isDark ? "bg-as-brand-red" : "bg-as-brand-cobalt"
                     }`}
                   >
                     <h2 className="text-sm font-black tracking-wider uppercase">
                       {section.label}
                     </h2>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${
-                        isDark
-                          ? "border-as-accent-text/25 bg-as-surface text-as-text-strong"
-                          : "border-as-line bg-as-canvas text-as-text-strong"
-                      }`}
-                    >
+                    <span className="rounded-full bg-white/18 px-2.5 py-0.5 font-mono text-[11px] font-bold text-white">
                       {section.items.length}{" "}
                       {section.items.length === 1 ? "sticker" : "stickers"}
                     </span>
@@ -396,7 +388,7 @@ export function StickerWorkbench() {
                   setSearch("");
                   setActivePack("all");
                 }}
-                className="mt-3 rounded-full bg-as-accent px-4 py-1.5 text-xs font-bold uppercase text-as-accent-text cursor-pointer"
+                className="mt-3 rounded-full bg-as-brand-red px-4 py-1.5 text-xs font-bold uppercase text-white cursor-pointer"
               >
                 Clear filters
               </button>
@@ -422,7 +414,7 @@ export function StickerWorkbench() {
                 <h2 className="text-lg font-bold tracking-tight text-as-text-strong">
                   {activeSticker.name}
                 </h2>
-                <span className="rounded-full bg-as-well px-2.5 py-0.5 font-mono text-[11px] font-medium text-as-text-faint">
+                <span className="rounded-full bg-as-brand-cobalt/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-as-brand-cobalt in-[.dark]:text-blue-300">
                   {activeSticker.pack}
                 </span>
               </div>
@@ -439,7 +431,7 @@ export function StickerWorkbench() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_1.1fr]">
               <div
                 ref={previewRef}
-                className={`flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-as-line-faint p-4 md:h-[320px] ${stageGroundClass}`}
+                className={`flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-as-line-faint p-4 md:h-80 ${stageGroundClass}`}
               >
                 {stickerElement}
               </div>
@@ -457,7 +449,7 @@ export function StickerWorkbench() {
                       step={4}
                       value={size}
                       onChange={(e) => setSize(Number(e.target.value))}
-                      className="h-1.5 flex-1 cursor-pointer accent-as-accent"
+                      className="h-1.5 flex-1 cursor-pointer accent-as-brand-red"
                     />
                     <span className="w-11 shrink-0 text-right font-mono text-xs font-medium text-as-text-strong">
                       {size}px
@@ -501,7 +493,7 @@ export function StickerWorkbench() {
                       <button
                         type="button"
                         onClick={handleDownloadSvg}
-                        className="inline-flex h-7 items-center justify-center rounded-lg bg-as-well px-2.5 text-[11px] font-medium text-as-text-strong cursor-pointer"
+                        className="inline-flex h-7 items-center justify-center rounded-lg bg-as-well px-2.5 text-[11px] font-medium text-as-text-strong transition-colors hover:bg-as-brand-cobalt hover:text-white cursor-pointer"
                       >
                         ↓ Download SVG
                       </button>
