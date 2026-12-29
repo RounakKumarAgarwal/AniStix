@@ -37,6 +37,14 @@ const FAQS = [
     a: "Every sticker card on the Stickers page lets you copy a ready-to-use TSX snippet in one click. Vector stickers also support direct .svg file download.",
   },
   {
+    q: "Why is AniStix so lightweight?",
+    a: "AniStix ships as tree-shakeable ESM with sideEffects: false and no external runtime dependencies. Only the stickers you actually import are bundled into your app, using lightweight inline SVGs and compressed WebP assets.",
+  },
+  {
+    q: "Does AniStix work with Next.js Server Components and SSR?",
+    a: "Yes. Every sticker is a pure functional React component with no browser-only globals, so you can render them directly inside Next.js App Router Server Components without hydration mismatches.",
+  },
+  {
     q: "Is AniStix free for personal and commercial projects?",
     a: "Yes. AniStix is open-source under the MIT License and free to use in personal, open-source, and commercial React applications.",
   },
@@ -52,41 +60,48 @@ export default function Home() {
 
       {/* Band 2: 5xl Dark Blue — Sponsor */}
       <section id="sponsor" className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-        <div className="rounded-3xl border-2 border-[#09090b] bg-[#1e40af] px-6 py-12 text-white sm:px-10 sm:py-16">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div className="rounded-3xl border-2 border-[#09090b] bg-[#1e40af] px-6 py-10 text-white sm:px-10 sm:py-14">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#bfdbfe]">
-                Open Slots · Community Backed
-              </span>
-              <h2 className="mt-2 text-4xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl">
+              <h2 className="text-4xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl">
                 Sponsors
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#dbeafe]">
-                Put your product, dev tool, or brand in front of React &amp; Next.js developers. All slots are currently open — claim a spot and get a shoutout on X.
+                Support Anistix and get your brand featured on our website. Become a sponsor and reach a community of React and Next.js developers.
               </p>
             </div>
-            <a
-              href="https://x.com/holyarsenic"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#09090b] bg-white px-6 text-xs font-black uppercase tracking-wider text-[#09090b] transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97]"
-            >
-              𝕏 Contact on Twitter
-            </a>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="https://x.com/holyarsenic"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center justify-center rounded-xl border-2 border-[#09090b] bg-white px-4 text-xs font-extrabold uppercase tracking-wider text-[#09090b] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.97]"
+              >
+                DM @holyarsenic on X
+              </a>
+              <a
+                href="mailto:rohankamat7986@gmail.com?subject=Sponsor%20AniStix"
+                className="inline-flex h-10 items-center justify-center rounded-xl border-2 border-[#09090b] bg-[#09090b] px-4 text-xs font-extrabold uppercase tracking-wider text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-as-brand-red active:scale-[0.97]"
+              >
+                Email us
+              </a>
+            </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {[1, 2, 3, 4, 5, 6].map((slot) => (
               <a
                 key={slot}
                 href="https://x.com/holyarsenic"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex h-36 flex-col items-center justify-center gap-2 rounded-2xl p-4 text-center text-white transition-transform duration-200 ease-out hover:-rotate-2 hover:scale-[1.03] active:scale-[0.98]"
+                aria-label="Available sponsorship slot — DM @holyarsenic on X"
+                className="group relative flex h-34 flex-col items-center justify-center gap-2.5 rounded-2xl p-4 text-center text-white transition-transform duration-150 ease-out hover:-translate-y-1 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <svg
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 size-full text-white"
+                  className="pointer-events-none absolute inset-0 size-full text-white/85 group-hover:text-white"
                 >
                   <rect
                     x="1.5"
@@ -101,11 +116,11 @@ export default function Home() {
                     strokeLinecap="round"
                   />
                 </svg>
-                <span className="relative flex size-10 items-center justify-center rounded-full font-mono text-xl font-bold text-white transition-transform duration-200 ease-out group-hover:scale-110">
+                <span className="relative flex size-9 items-center justify-center rounded-full text-lg font-bold text-white transition-transform duration-150 ease-out group-hover:scale-110">
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 40 40"
-                    className="pointer-events-none absolute inset-0 size-full text-white"
+                    className="pointer-events-none absolute inset-0 size-full text-white/85 group-hover:text-white"
                   >
                     <circle
                       cx="20"
@@ -120,33 +135,15 @@ export default function Home() {
                   </svg>
                   +
                 </span>
-                <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                  Your Logo
-                </span>
-                <span className="relative h-4 overflow-hidden text-[11px] text-[#dbeafe]">
-                  <span className="block transition-transform duration-200 ease-out group-hover:-translate-y-4">
-                    Slot 0{slot}
-                  </span>
-                  <span className="block font-mono font-bold text-white transition-transform duration-200 ease-out group-hover:-translate-y-4">
-                    Claim →
-                  </span>
+                <span className="text-xs font-bold tracking-tight text-[#eef2ff] group-hover:text-white">
+                  Your brand here
                 </span>
               </a>
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#3b82f6] pt-6 text-xs text-[#dbeafe]">
-            <span className="font-mono">
-              Includes homepage placement + X / Twitter shoutout
-            </span>
-            <a
-              href="https://x.com/holyarsenic"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono font-bold text-white hover:underline"
-            >
-              DM @Holyarsenic on X →
-            </a>
+          <div className="mt-8 border-t border-[#3b82f6] pt-5 text-xs font-medium text-[#dbeafe]">
+            <p>Get your logo featured on our homepage and a shoutout on X.</p>
           </div>
         </div>
       </section>

@@ -15,7 +15,13 @@ const SPRING = {
   mass: 0.85,
 };
 
-function AngularToggleIcon({ isOpen }: { isOpen: boolean }) {
+function AngularToggleIcon({
+  isOpen,
+  isHovered,
+}: {
+  isOpen: boolean;
+  isHovered: boolean;
+}) {
   return (
     <motion.svg
       viewBox="0 0 24 24"
@@ -27,20 +33,14 @@ function AngularToggleIcon({ isOpen }: { isOpen: boolean }) {
       stroke="currentColor"
       strokeWidth="2.8"
       strokeLinecap="square"
-      animate={{ rotate: isOpen ? 180 : 0 }}
+      animate={{
+        rotate: isOpen ? 45 : isHovered ? 90 : 0,
+        scale: !isOpen && isHovered ? 1.12 : 1,
+      }}
       transition={SPRING}
     >
       <path d="M4 12H20" />
-      <motion.path
-        d="M12 4V20"
-        initial={false}
-        animate={{
-          scaleY: isOpen ? 0 : 1,
-          opacity: isOpen ? 0 : 1,
-        }}
-        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-        style={{ originX: "12px", originY: "12px" }}
-      />
+      <path d="M12 4V20" />
     </motion.svg>
   );
 }
@@ -102,23 +102,14 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
             return (
               <motion.div
                 key={item.q}
-                layout
-                transition={{ layout: SPRING }}
-                className="relative overflow-hidden rounded-tl-[16px] rounded-tr-[4px] rounded-br-[16px] rounded-bl-[4px] border border-as-line/85 bg-as-surface in-[.dark]:border-white/12 in-[.dark]:bg-[#12121a]"
+                animate={{ y: !isOpen && isHovered ? -2 : 0 }}
+                transition={SPRING}
+                className={`relative overflow-hidden rounded-tl-[16px] rounded-tr-[4px] rounded-br-[16px] rounded-bl-[4px] border bg-as-surface in-[.dark]:bg-[#12121a] ${
+                  !isOpen && isHovered
+                    ? "border-as-brand-cobalt in-[.dark]:border-blue-400"
+                    : "border-as-line/85 in-[.dark]:border-white/12"
+                }`}
               >
-                {/* Hover Blue Edge Accent on Collapsed Panels */}
-                {!isOpen && (
-                  <motion.span
-                    aria-hidden="true"
-                    initial={false}
-                    animate={{
-                      scaleY: isHovered ? 1 : 0,
-                      opacity: isHovered ? 1 : 0,
-                    }}
-                    transition={{ duration: 0.16 }}
-                    className="absolute inset-y-0 left-0 z-20 w-[3px] bg-as-brand-cobalt"
-                  />
-                )}
 
                 <button
                   type="button"
@@ -133,23 +124,21 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                   }`}
                 >
                   <div className="flex min-w-0 items-baseline gap-4">
-                    <motion.span
-                      animate={{ x: !isOpen && isHovered ? 4 : 0 }}
-                      transition={SPRING}
-                      className={`shrink-0 font-mono text-lg font-black tracking-tight sm:text-xl ${
+                    <span
+                      className={`w-7 shrink-0 font-mono text-lg font-black tracking-tight sm:text-xl ${
                         isOpen
                           ? "text-white"
                           : "text-as-brand-cobalt in-[.dark]:text-blue-400"
                       }`}
                     >
                       {String(index + 1).padStart(2, "0")}
-                    </motion.span>
+                    </span>
                     <span className="text-sm font-extrabold leading-snug tracking-tight sm:text-[15px]">
                       {item.q}
                     </span>
                   </div>
 
-                  <AngularToggleIcon isOpen={isOpen} />
+                  <AngularToggleIcon isOpen={isOpen} isHovered={isHovered} />
                 </button>
 
                 <AnimatePresence initial={false}>
