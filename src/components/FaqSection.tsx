@@ -20,7 +20,7 @@ function AngularToggleIcon({ isOpen }: { isOpen: boolean }) {
     <motion.svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className={`size-5 shrink-0 transition-colors duration-150 ${
+      className={`size-5 shrink-0 ${
         isOpen ? "text-white" : "text-as-brand-cobalt in-[.dark]:text-blue-400"
       }`}
       fill="none"
@@ -46,7 +46,7 @@ function AngularToggleIcon({ isOpen }: { isOpen: boolean }) {
 }
 
 export function FaqSection({ items }: { items: FaqItem[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(1);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
@@ -85,7 +85,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
               href="https://github.com/holyarsenic/AniStix/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-flex items-center gap-1.5 border-b-2 border-as-brand-red pb-0.5 font-mono text-xs font-bold uppercase tracking-wider text-as-text-strong transition-colors duration-150 hover:border-as-brand-cobalt hover:text-as-brand-cobalt focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-as-brand-cobalt"
+              className="mt-1 inline-flex items-center gap-1.5 border-b-2 border-as-brand-red pb-0.5 font-mono text-xs font-bold uppercase tracking-wider text-as-text-strong hover:border-as-brand-cobalt hover:text-as-brand-cobalt focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-as-brand-cobalt"
             >
               <span>Ask on GitHub</span>
               <span aria-hidden="true">→</span>
@@ -126,7 +126,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-as-brand-cobalt sm:px-5 sm:py-4 ${
+                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-as-brand-cobalt sm:px-5 sm:py-4 ${
                     isOpen
                       ? "bg-as-brand-red text-white"
                       : "bg-transparent text-as-text-strong"

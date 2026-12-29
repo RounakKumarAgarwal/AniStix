@@ -52,7 +52,7 @@ const ORGANIC_STICKERS: OrganicSticker[] = [
     size: 128,
     rotate: -10,
     hoverRotate: -3,
-    positionClass: "left-1 top-1 sm:left-[3%] sm:top-2",
+    positionClass: "left-[3%] top-2 hidden lg:block",
   },
   {
     id: "cinder-edge",
@@ -90,7 +90,7 @@ const ORGANIC_STICKERS: OrganicSticker[] = [
     size: 118,
     rotate: 8,
     hoverRotate: 1,
-    positionClass: "right-1 top-1 sm:right-[4%] sm:top-1",
+    positionClass: "right-[4%] top-1 hidden lg:block",
   },
 
   /* Mid Left */
@@ -101,7 +101,7 @@ const ORGANIC_STICKERS: OrganicSticker[] = [
     size: 122,
     rotate: -6,
     hoverRotate: 1,
-    positionClass: "left-[2%] top-[33%] hidden sm:block",
+    positionClass: "left-[2%] top-[33%] hidden lg:block",
   },
   {
     id: "caught-a-bug",
@@ -130,7 +130,7 @@ const ORGANIC_STICKERS: OrganicSticker[] = [
     size: 124,
     rotate: 7,
     hoverRotate: 0,
-    positionClass: "right-[2%] top-[35%] hidden sm:block",
+    positionClass: "right-[2%] top-[35%] hidden lg:block",
   },
 
   /* Lower & Bottom Left */
@@ -150,7 +150,7 @@ const ORGANIC_STICKERS: OrganicSticker[] = [
     size: 134,
     rotate: -8,
     hoverRotate: -1,
-    positionClass: "left-1 bottom-1 sm:left-[12%] sm:bottom-1",
+    positionClass: "left-[12%] bottom-1 hidden lg:block",
   },
   {
     id: "pitstop",
@@ -188,7 +188,7 @@ const ORGANIC_STICKERS: OrganicSticker[] = [
     size: 102,
     rotate: -9,
     hoverRotate: -2,
-    positionClass: "right-1 bottom-1 sm:right-[14%] sm:bottom-2",
+    positionClass: "right-[14%] bottom-2 hidden lg:block",
   },
   {
     id: "scarlet-cross",
@@ -226,8 +226,8 @@ function StickerNode({ sticker }: { sticker: OrganicSticker }) {
 export function ShowcaseSection() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden pt-14 pb-10 text-as-text-strong sm:pt-24 sm:pb-14">
-        <div className="relative mx-auto flex min-h-112 max-w-5xl items-center justify-center px-4 sm:min-h-145 sm:px-6">
+      <section className="relative overflow-hidden py-14 text-as-text-strong sm:py-20 lg:pt-24 lg:pb-14">
+        <div className="relative mx-auto flex min-h-88 max-w-5xl items-center justify-center px-4 sm:min-h-112 sm:px-6 lg:min-h-145">
           {/* Organic Surrounding Stickers */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {ORGANIC_STICKERS.map((sticker) => (
@@ -414,7 +414,7 @@ export function ShowcaseSection() {
             <div className="mt-7 flex justify-center">
               <Link
                 href="/stickers"
-                className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-widest text-as-text-strong transition-colors hover:text-as-brand-cobalt sm:text-sm"
+                className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-widest text-as-text-strong hover:text-as-brand-cobalt sm:text-sm"
               >
                 <span>Explore all 62 stickers</span>
                 <ArrowUpRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

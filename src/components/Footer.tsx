@@ -52,7 +52,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     whileHover={{ x: 3 }}
                     transition={FOOTER_SPRING}
-                    className="group inline-flex items-center gap-1.5 border-b-2 border-[#09090b] pb-0.5 text-sm font-black uppercase tracking-[0.12em] text-[#fafaf9] transition-colors duration-150 hover:border-[#fafaf9] hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fafaf9]"
+                    className="group inline-flex items-center gap-1.5 border-b-2 border-[#09090b] pb-0.5 text-sm font-black uppercase tracking-[0.12em] text-[#fafaf9] hover:border-[#fafaf9] hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fafaf9]"
                   >
                     <span>Reach Out on X</span>
                     <ArrowUpRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -75,7 +75,7 @@ export function Footer() {
                     <li>
                       <Link
                         href="/stickers"
-                        className="inline-block transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         Stickers
                       </Link>
@@ -83,7 +83,7 @@ export function Footer() {
                     <li>
                       <Link
                         href="/#sponsor"
-                        className="inline-block transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         Sponsors
                       </Link>
@@ -91,7 +91,7 @@ export function Footer() {
                     <li>
                       <Link
                         href="/#faq"
-                        className="inline-block transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         FAQ
                       </Link>
@@ -109,7 +109,7 @@ export function Footer() {
                         href="https://x.com/holyarsenic"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         <svg
                           viewBox="0 0 24 24"
@@ -126,7 +126,7 @@ export function Footer() {
                         href="https://github.com/holyarsenic/AniStix"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         <svg
                           viewBox="0 0 24 24"
@@ -143,7 +143,7 @@ export function Footer() {
                         href="https://www.npmjs.com/package/anistix"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 transition-[color,transform] duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         <Package className="size-3.5" aria-hidden="true" />
                         <span>npm</span>

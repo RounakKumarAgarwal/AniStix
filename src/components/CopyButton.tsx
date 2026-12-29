@@ -46,10 +46,26 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex h-8.5 items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-medium cursor-pointer ${baseStyles} ${className}`}
+      className={`inline-grid h-8.5 place-items-center rounded-md border px-3 text-xs font-medium cursor-pointer ${baseStyles} ${className}`}
     >
-      <span className="font-mono text-xs">{copied ? "✓" : "⧉"}</span>
-      <span>{copied ? copiedLabel : label}</span>
+      <span
+        aria-hidden={copied}
+        className={`col-start-1 row-start-1 inline-flex items-center gap-1.5 whitespace-nowrap ${
+          copied ? "invisible" : "visible"
+        }`}
+      >
+        <span className="font-mono text-xs">⧉</span>
+        <span>{label}</span>
+      </span>
+      <span
+        aria-hidden={!copied}
+        className={`col-start-1 row-start-1 inline-flex items-center gap-1.5 whitespace-nowrap ${
+          copied ? "visible" : "invisible"
+        }`}
+      >
+        <span className="font-mono text-xs">✓</span>
+        <span>{copiedLabel}</span>
+      </span>
     </button>
   );
 }

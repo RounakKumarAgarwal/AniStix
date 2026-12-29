@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InstallationSection } from "@/components/InstallationSection";
 import { StickerWorkbench } from "@/components/StickerWorkbench";
 
 export const metadata: Metadata = {
@@ -69,6 +70,7 @@ export default function StickersPage() {
         </div>
       </div>
       <StickerWorkbench />
+      <InstallationSection />
     </div>
   );
 }

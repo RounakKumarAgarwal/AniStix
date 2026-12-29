@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import {
   Akari,
   AshenVow,
@@ -216,7 +218,8 @@ export function StickerWorkbench() {
   useEffect(() => {
     if (!isPreviewOpen) return;
     const svg = previewRef.current?.querySelector("svg");
-    setSvgMarkup(svg ? new XMLSerializer().serializeToString(svg) : "");
+    const isVectorSvg = Boolean(svg && !svg.querySelector("image"));
+    setSvgMarkup(isVectorSvg && svg ? new XMLSerializer().serializeToString(svg) : "");
   }, [isPreviewOpen, activeSticker.id, size]);
 
   useEffect(() => {
@@ -228,15 +231,114 @@ export function StickerWorkbench() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isPreviewOpen]);
 
-  function handleDownloadSvg() {
-    if (!svgMarkup) return;
-    const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+  function triggerDownload(blob: Blob, extension: string) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${activeSticker.id}.svg`;
+    link.download = `${activeSticker.id}.${extension}`;
+    document.body.appendChild(link);
     link.click();
-    URL.revokeObjectURL(url);
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportImageElementToWebp(imgEl: HTMLImageElement, fallbackSrc?: string) {
+    const exportSize = Math.max(size * 2, imgEl.naturalWidth || 512);
+    const canvas = document.createElement("canvas");
+    canvas.width = exportSize;
+    canvas.height = exportSize;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    try {
+      ctx.drawImage(imgEl, 0, 0, exportSize, exportSize);
+      canvas.toBlob(
+        (blob) => {
+          if (blob) triggerDownload(blob, "webp");
+        },
+        "image/webp",
+        0.95
+      );
+    } catch {
+      if (fallbackSrc) {
+        fetch(fallbackSrc)
+          .then((res) => (res.ok ? res.blob() : null))
+          .then((blob) => {
+            if (blob) triggerDownload(blob, "webp");
+          })
+          .catch(() => {});
+      }
+    }
+  }
+
+  async function handleDownload() {
+    if (svgMarkup) {
+      triggerDownload(
+        new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" }),
+        "svg"
+      );
+    }
+
+    const container = previewRef.current;
+    if (!container) return;
+
+    const rasterImg = container.querySelector("img");
+    const svgImage = container.querySelector("svg image");
+    const rasterSrc =
+      rasterImg?.currentSrc ||
+      rasterImg?.src ||
+      svgImage?.getAttribute("href") ||
+      svgImage?.getAttribute("xlink:href");
+
+    if (rasterSrc) {
+      try {
+        const res = await fetch(rasterSrc);
+        if (res.ok) {
+          const blob = await res.blob();
+          if (blob.type === "image/webp" || rasterSrc.includes("webp")) {
+            triggerDownload(blob, "webp");
+            return;
+          }
+        }
+      } catch {
+        // Fall through to canvas export
+      }
+
+      if (rasterImg && rasterImg.complete && rasterImg.naturalWidth > 0) {
+        exportImageElementToWebp(rasterImg, rasterSrc);
+        return;
+      }
+
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => exportImageElementToWebp(img, rasterSrc);
+      img.src = rasterSrc;
+      return;
+    }
+
+    const svgEl = container.querySelector("svg");
+    if (!svgEl) return;
+
+    const cloned = svgEl.cloneNode(true) as SVGSVGElement;
+    if (!cloned.getAttribute("xmlns")) {
+      cloned.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    }
+    const exportSize = Math.max(size * 2, 512);
+    cloned.setAttribute("width", String(exportSize));
+    cloned.setAttribute("height", String(exportSize));
+
+    const serialized = new XMLSerializer().serializeToString(cloned);
+    const svgBlob = new Blob([serialized], {
+      type: "image/svg+xml;charset=utf-8",
+    });
+    const svgUrl = URL.createObjectURL(svgBlob);
+    const img = new Image();
+    img.onload = () => {
+      exportImageElementToWebp(img);
+      URL.revokeObjectURL(svgUrl);
+    };
+    img.onerror = () => URL.revokeObjectURL(svgUrl);
+    img.src = svgUrl;
   }
 
   const tsxSnippet = `import { ${activeSticker.componentName} } from "anistix";\n\n<${activeSticker.componentName} size={${size}} />`;
@@ -261,7 +363,7 @@ export function StickerWorkbench() {
         type="button"
         onClick={() => openPreview(sticker.id)}
         aria-label={`Customize ${sticker.name}`}
-        className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-as-canvas transition-all duration-150 hover:-translate-y-0.5 hover:border-as-brand-red cursor-pointer ${
+        className={`group flex flex-col overflow-hidden rounded-2xl border-2 bg-as-canvas transition-transform duration-150 hover:-translate-y-0.5 hover:border-as-brand-red cursor-pointer ${
           isSelected && isPreviewOpen
             ? "border-as-brand-red"
             : "border-as-line-faint"
@@ -331,7 +433,7 @@ export function StickerWorkbench() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActivePack(pack.id)}
-                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tracking-tight whitespace-nowrap transition-colors cursor-pointer ${
+                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold tracking-tight whitespace-nowrap cursor-pointer ${
                   active
                     ? "border-as-brand-red bg-as-brand-red text-white"
                     : "border-transparent bg-as-well/60 text-as-text hover:border-as-brand-cobalt/40 hover:text-as-text-strong"
@@ -397,24 +499,25 @@ export function StickerWorkbench() {
         </div>
       </div>
 
-      {isPreviewOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeSticker.name} settings`}
-          onClick={() => setIsPreviewOpen(false)}
-        >
+      {isPreviewOpen &&
+        createPortal(
           <div
-            className="as-modal-in max-h-[calc(100dvh-5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border border-as-line-faint bg-as-surface p-5 sm:p-6"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeSticker.name} settings`}
+            onClick={() => setIsPreviewOpen(false)}
           >
-            <div className="mb-5 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-lg font-bold tracking-tight text-as-text-strong">
+            <div
+              className="as-modal-in max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border-2 border-as-line bg-as-surface p-4 shadow-[0_10px_30px_rgba(0,0,0,0.28)] sm:max-h-[calc(100dvh-4rem)] sm:rounded-3xl sm:p-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-4 flex items-center justify-between gap-3 border-b border-as-line-faint pb-3.5 sm:mb-5 sm:pb-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="text-lg font-black uppercase tracking-tight text-as-text-strong sm:text-xl">
                   {activeSticker.name}
                 </h2>
-                <span className="rounded-full bg-as-brand-cobalt/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-as-brand-cobalt in-[.dark]:text-blue-300">
+                <span className="rounded-lg bg-as-brand-cobalt px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
                   {activeSticker.pack}
                 </span>
               </div>
@@ -422,24 +525,24 @@ export function StickerWorkbench() {
                 type="button"
                 onClick={() => setIsPreviewOpen(false)}
                 aria-label="Close sticker settings"
-                className="inline-flex size-8 items-center justify-center rounded-full bg-as-well text-base text-as-text cursor-pointer"
+                className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border-2 border-[#121218] bg-as-brand-red text-white transition-transform hover:bg-as-brand-red-hover active:scale-95 in-[.dark]:border-[#09090e]"
               >
-                ×
+                <X className="size-4" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_1.1fr]">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.15fr] md:items-stretch md:gap-6">
               <div
                 ref={previewRef}
-                className={`flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-as-line-faint p-4 md:h-80 ${stageGroundClass}`}
+                className={`flex h-52 items-center justify-center overflow-hidden rounded-2xl border-2 border-as-line p-4 sm:h-64 md:h-auto md:min-h-80 ${stageGroundClass}`}
               >
                 {stickerElement}
               </div>
 
-              <div className="flex flex-col justify-between space-y-5">
-                <div className="space-y-4 rounded-2xl bg-as-well/60 p-4">
-                  <label className="flex items-center gap-3">
-                    <span className="w-20 shrink-0 text-xs font-medium text-as-text">
+              <div className="flex min-w-0 flex-col justify-between gap-4">
+                <div className="space-y-4 rounded-2xl border border-as-line-faint bg-as-well/55 p-3.5 sm:p-4">
+                  <label className="flex items-center gap-2.5 sm:gap-3">
+                    <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wider text-as-text-faint sm:w-24">
                       Size
                     </span>
                     <input
@@ -449,18 +552,18 @@ export function StickerWorkbench() {
                       step={4}
                       value={size}
                       onChange={(e) => setSize(Number(e.target.value))}
-                      className="h-1.5 flex-1 cursor-pointer accent-as-brand-red"
+                      className="h-1.5 min-w-0 flex-1 cursor-pointer accent-as-brand-red"
                     />
-                    <span className="w-11 shrink-0 text-right font-mono text-xs font-medium text-as-text-strong">
+                    <span className="w-13 shrink-0 rounded-md border border-as-line-faint bg-as-surface py-0.5 text-center font-mono text-xs font-bold text-as-text-strong">
                       {size}px
                     </span>
                   </label>
 
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-as-text">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-as-text-faint">
                       Background
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
                       {STAGE_BACKGROUNDS.map((bg) => {
                         const active = stageBg === bg.id;
                         const swatchClass =
@@ -472,10 +575,10 @@ export function StickerWorkbench() {
                             onClick={() => setStageBg(bg.id)}
                             aria-label={`${bg.label} background`}
                             title={bg.label}
-                            className={`size-6 rounded-full border border-as-line cursor-pointer ${swatchClass} ${
+                            className={`size-6.5 cursor-pointer rounded-full border border-black/25 transition-transform in-[.dark]:border-white/45 ${swatchClass} ${
                               active
-                                ? "ring-2 ring-as-text-strong ring-offset-2 ring-offset-as-surface"
-                                : "opacity-75 hover:opacity-100"
+                                ? "ring-2 ring-as-brand-cobalt ring-offset-2 ring-offset-as-surface"
+                                : "opacity-80 hover:opacity-100"
                             }`}
                           />
                         );
@@ -485,24 +588,22 @@ export function StickerWorkbench() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-as-text-strong">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-as-text-faint">
                       Usage
                     </span>
-                    {svgMarkup && (
-                      <button
-                        type="button"
-                        onClick={handleDownloadSvg}
-                        className="inline-flex h-7 items-center justify-center rounded-lg bg-as-well px-2.5 text-[11px] font-medium text-as-text-strong transition-colors hover:bg-as-brand-cobalt hover:text-white cursor-pointer"
-                      >
-                        ↓ Download SVG
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={handleDownload}
+                      className="inline-flex h-7.5 cursor-pointer items-center justify-center rounded-lg border border-as-line-faint bg-as-well px-3 text-[11px] font-semibold text-as-text-strong hover:bg-as-raised"
+                    >
+                      ↓ Download
+                    </button>
                   </div>
 
-                  <div className="overflow-hidden rounded-2xl border border-as-line-faint bg-as-well/60">
-                    <div className="flex items-center justify-between border-b border-as-line-faint px-3.5 py-2">
-                      <span className="font-mono text-[11px] text-as-text-faint">
+                  <div className="overflow-hidden rounded-2xl border border-as-line-faint bg-as-well/55">
+                    <div className="flex items-center justify-between gap-2 border-b border-as-line-faint px-3.5 py-2">
+                      <span className="min-w-0 truncate font-mono text-[11px] font-semibold text-as-text-faint">
                         &lt;{activeSticker.componentName} /&gt;
                       </span>
                       <CopyButton
@@ -510,7 +611,7 @@ export function StickerWorkbench() {
                         label="Copy code"
                         copiedLabel="Copied!"
                         variant="primary"
-                        className="h-7 rounded-lg px-2.5 text-[11px] font-medium"
+                        className="h-7 shrink-0 rounded-lg px-2.5 text-[11px] font-semibold"
                       />
                     </div>
                     <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-5 text-as-text-strong">
@@ -521,8 +622,9 @@ export function StickerWorkbench() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }

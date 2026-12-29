@@ -147,7 +147,7 @@ function MinimalThemeIconButton() {
       whileHover={{ scale: 1.08, rotate: dark ? -14 : 14 }}
       whileTap={{ scale: 0.92 }}
       transition={SPRING}
-      className="flex size-6.5 shrink-0 cursor-pointer items-center justify-center rounded-md bg-white/14 text-white transition-colors hover:bg-white/24 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="flex size-6.5 shrink-0 cursor-pointer items-center justify-center rounded-md bg-white/14 text-white hover:bg-white/24 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <AnimatePresence mode="wait" initial={false}>
         {dark ? (
@@ -276,7 +276,7 @@ export function Navbar() {
                         key={link.href}
                         href={link.href}
                         onMouseEnter={() => setHoveredHref(link.href)}
-                        className={`relative flex h-6.5 items-center px-3 text-[13px] font-bold tracking-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-red ${
+                        className={`relative flex h-6.5 items-center px-3 text-[13px] font-bold tracking-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-red ${
                           isHighlighted
                             ? "text-white"
                             : "text-[#121218] hover:text-as-brand-red in-[.dark]:text-white/95"
@@ -413,7 +413,7 @@ export function Navbar() {
                         key={link.href}
                         href={link.href}
                         onClick={() => setMobileOpen(false)}
-                        className={`flex items-center justify-between rounded-lg px-3.5 py-2 text-sm font-bold transition-colors ${
+                        className={`flex items-center justify-between rounded-lg px-3.5 py-2 text-sm font-bold ${
                           isCurrentRoute
                             ? `border bg-as-brand-red text-white ${INK_BORDER}`
                             : "text-[#121218] hover:bg-[#dce4ef] in-[.dark]:text-white in-[.dark]:hover:bg-[#272b3a]"
