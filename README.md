@@ -1,322 +1,136 @@
+<p align="center">
+  <img src="./public/hero-anistix-sticker.webp" alt="AniStix — Expressive anime stickers for React & Next.js" width="560" />
+</p>
 
-<div align="center">
+<p align="center">
+  <img src="./src/app/icon.svg" alt="AniStix logo" width="22" height="22" align="absmiddle" /> &nbsp;|&nbsp; <strong>ANISTIX</strong>
+</p>
 
-<img src="./src/app/icon.svg" alt="AniStix logo" width="84" height="84" />
+<p align="center">
+  <strong>62 expressive anime, manga, and Y2K stickers for React &amp; Next.js.</strong>
+</p>
 
-```text
-     _    _   _ ___ ____ _____ _____  __
-    / \  | \ | |_ _/ ___|_   _|_ _\ \/ /
-   / _ \ |  \| || |\___ \ | |  | |\  /
-  / ___ \| |\  || | ___) || |  | |/  \
- /_/   \_\_| \_|___|____/ |_| |___/_/\_\
+<p align="center">
+  <a href="https://www.npmjs.com/package/anistix"><img src="https://img.shields.io/badge/npm-anistix-c81e1e?style=for-the-badge&logo=npm&logoColor=white&labelColor=09090b" alt="npm package" /></a>
+  <img src="https://img.shields.io/badge/React-18%2B%20%2F%2019-1d4ed8?style=for-the-badge&logo=react&logoColor=white&labelColor=09090b" alt="React 18+ / 19" />
+  <img src="https://img.shields.io/badge/Next.js-App%20Router-1d4ed8?style=for-the-badge&logo=nextdotjs&logoColor=white&labelColor=09090b" alt="Next.js App Router" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-c81e1e?style=for-the-badge&labelColor=09090b" alt="MIT License" /></a>
+</p>
 
-     ✦ ANIME STICKERS FOR REACT UI ✦
-```
-
-**Anime stickers for a web with personality.**
-
-![React](https://img.shields.io/badge/REACT-00E5FF?style=for-the-badge&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TYPESCRIPT-C4A7FF?style=for-the-badge&logo=typescript&logoColor=black)
-![Open Source](https://img.shields.io/badge/OPEN_SOURCE-FF8ACD?style=for-the-badge)
-
-`✦ COLLECT // CUSTOMIZE // COPY // REPEAT ✦`
-
-</div>
+<p align="center">
+  <a href="#installation">Installation</a> &middot;
+  <a href="#quick-usage">Quick Usage</a> &middot;
+  <a href="#sticker-packs">Sticker Packs</a> &middot;
+  <a href="#contributing">Contributing</a>
+</p>
 
 ---
 
-## [01] // WHAT IS ANISTIX?
+## What is AniStix?
 
-**AniStix** is an open-source anime sticker library for React and Next.js interfaces. A little internet nostalgia, a little manga energy, and a whole lot of personality.
+**AniStix** is an open-source anime sticker library for React and Next.js interfaces. It brings 62 expressive anime, manga, halftone, streetwear, and developer stickers into your app as tree-shakeable ESM components — with live customization, one-click TSX copy, and WebP/SVG downloads on the website.
 
-Browse Ronin Warriors, Quotes & Memes, Dev & Coding reactions, Halftone Pop characters, Streetwear, Git Bot stickers, and Badges & Props. Drop them into portfolios, landing pages, dashboards or whatever you're building next.
+## Installation
 
-## [02] // STICKER SELECT
-
-| PACK | COMPONENTS |
-| :--- | :--- |
-| ✦ Ronin Warriors | `AshenVow`, `Dreadveil`, `Duskguard`, `GraveSilk`, `HollowBell`, `IronHush`, `Kiri`, `Wraith`, `Nightblade`, `Akari`, `Saya`, `Rei`, `Ryujin`, `Fenrir` |
-| ✦ Quotes & Memes | `Nah`, `LiveOrDie`, `HelpingTheWeak`, `BestLife`, `NahLarp`, `Huh`, `MyEnemiesAreMany` |
-| ✦ Dev & Coding | `Buffering`, `LastBug`, `FinallyFixed`, `CaughtABug`, `CodeTangle`, `NoodlePanic`, `Kickflip`, `Pitstop` |
-| ✦ Halftone Pop | `Jinx`, `Nyx`, `Snap`, `PixelPop`, `Kael`, `Riven`, `Lyra`, `Freya`, `Vesper`, `Astra`, `Valkyr`, `Pyre`, `Kain` |
-| ✦ Streetwear | `Sable`, `SableHood`, `SableEcho`, `SableDusk`, `SableChrome`, `SableAsh`, `SableMint`, `SableIndigo`, `SableRuby`, `SableJade`, `SableAmber`, `SableFrost`, `SableRose` |
-| ✦ Git Bot | `GitBotWave`, `GitBotError`, `GitBotLove` |
-| ✦ Badges & Props | `StrawHat`, `CinderEdge`, `ScarletCross`, `ZombieSnarl` |
-
-## [03] // THE WORKBENCH
-
-- **Find** — Search stickers and filter by pack.
-- **Preview** — Switch between paper, studio and grid backgrounds.
-- **Customize** — Adjust sticker size and preview speed.
-- **Copy** — Grab ready-to-use React TSX snippets.
-- **Export** — Copy or download SVGs for supported stickers.
-- **Integrate** — Use typed React components and SVG or WebP artwork.
-
-## [04] // PLUG INTO YOUR UI
-
-When the package is available on npm:
+Install `anistix` with your preferred package manager:
 
 ```bash
 pnpm add anistix
 ```
 
-or
-
 ```bash
 npm install anistix
 ```
 
-### ✦ Import all stickers
-
-```tsx
-import {
-  // Ronin
-  AshenVow,
-  Dreadveil,
-  Duskguard,
-  GraveSilk,
-  HollowBell,
-  IronHush,
-  Kiri,
-  Wraith,
-  Nightblade,
-
-  // Punchlines
-  Nah,
-  LiveOrDie,
-  HelpingTheWeak,
-  BestLife,
-  NahLarp,
-  Huh,
-  MyEnemiesAreMany,
-
-  // Dev Life
-  Buffering,
-  LastBug,
-  FinallyFixed,
-  CaughtABug,
-  CodeTangle,
-  NoodlePanic,
-  Kickflip,
-  Pitstop,
-
-  // Halftone
-  Jinx,
-  Nyx,
-  Snap,
-  PixelPop,
-
-  // Git Bot
-  GitBotWave,
-  GitBotError,
-  GitBotLove,
-
-  // Relics
-  StrawHat,
-  CinderEdge,
-  ScarletCross,
-  ZombieSnarl,
-} from "anistix";
+```bash
+yarn add anistix
 ```
 
-### ✦ RONIN
-
-```tsx
-import { AshenVow, Dreadveil, Duskguard } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <AshenVow size={120} />
-      <Dreadveil size={120} />
-      <Duskguard size={120} />
-    </div>
-  );
-}
+```bash
+bun add anistix
 ```
 
-### ✦ PUNCHLINES
+## Quick Usage
 
-```tsx
-import { Nah, LiveOrDie, HelpingTheWeak } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <Nah size={120} />
-      <LiveOrDie size={120} />
-      <HelpingTheWeak size={120} />
-    </div>
-  );
-}
-```
-
-### ✦ DEV LIFE
-
-```tsx
-import { Buffering, LastBug, FinallyFixed } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <Buffering size={120} />
-      <LastBug size={120} />
-      <FinallyFixed size={120} />
-    </div>
-  );
-}
-```
-
-### ✦ HALFTONE
-
-```tsx
-import { Jinx, Nyx, Snap } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <Jinx size={120} />
-      <Nyx size={120} />
-      <Snap size={120} />
-    </div>
-  );
-}
-```
-
-### ✦ STREETWEAR
-
-```tsx
-import { Sable, SableHood, SableChrome } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <Sable size={120} />
-      <SableHood size={120} />
-      <SableChrome size={120} />
-    </div>
-  );
-}
-```
-
-### ✦ GIT BOT
-
-```tsx
-import { GitBotWave, GitBotError, GitBotLove } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <GitBotWave size={120} />
-      <GitBotError size={120} />
-      <GitBotLove size={120} />
-    </div>
-  );
-}
-```
-
-### ✦ BADGES & PROPS
-
-```tsx
-import { StrawHat, CinderEdge, ScarletCross } from "anistix";
-
-export default function StickerPack() {
-  return (
-    <div>
-      <StrawHat size={120} />
-      <CinderEdge size={120} />
-      <ScarletCross size={120} />
-    </div>
-  );
-}
-```
-
-### ✦ CUSTOMIZE YOUR STICKERS
+Import any sticker by its PascalCase name and render it in your React or Next.js app:
 
 ```tsx
 import { Jinx } from "anistix";
 
-export default function CustomSticker() {
-  return (
-    <Jinx
-      size={160}
-      className="my-sticker"
-    />
-  );
+export function App() {
+  return <Jinx size={120} className="animate-bounce" />;
 }
 ```
 
-### ✦ RAW ARTWORK IMPORTS
+### Supported Props
 
-Use a `Src` export when you need the transparent WebP as an image source. The React sticker components add the white SVG outline.
+Every sticker component accepts `StickerProps` (which extends standard `SVGProps<SVGSVGElement>`):
 
-```tsx
-import { cinderEdgeSrc } from "anistix";
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `size` | `number \| string` | Sets both width and height of the sticker. |
+| `width` | `number \| string` | Optional custom width override. |
+| `height` | `number \| string` | Optional custom height override. |
+| `className` | `string` | Add Tailwind CSS or custom classes for styling and animations. |
 
-export default function Artwork() {
-  return <img src={cinderEdgeSrc} alt="Cinder Edge" width={120} height={120} />;
-}
-```
+## Why AniStix is Lightweight
 
-With a bundler that supports WebP imports, you can also import the asset directly.
+- Ships as tree-shakeable ESM with `sideEffects: false`
+- Zero external runtime dependencies
+- Only the stickers you import are bundled into your app
+- Works cleanly with Next.js App Router Server Components and SSR
 
-```tsx
-import nightbladeArtwork from "anistix/stickers/nightblade.webp";
-```
+## Sticker Packs
 
-## [05] // BOOT SEQUENCE
+| Pack | Stickers |
+| :--- | :--- |
+| **Ronin Warriors** | `AshenVow`, `Dreadveil`, `Duskguard`, `GraveSilk`, `HollowBell`, `IronHush`, `Kiri`, `Wraith`, `Nightblade`, `Akari`, `Saya`, `Rei`, `Ryujin`, `Fenrir` |
+| **Quotes & Memes** | `Nah`, `LiveOrDie`, `HelpingTheWeak`, `BestLife`, `NahLarp`, `Huh`, `MyEnemiesAreMany` |
+| **Dev & Coding** | `Buffering`, `LastBug`, `FinallyFixed`, `CaughtABug`, `CodeTangle`, `NoodlePanic`, `Kickflip`, `Pitstop` |
+| **Halftone Pop** | `Jinx`, `Nyx`, `Snap`, `PixelPop`, `Kael`, `Riven`, `Lyra`, `Freya`, `Vesper`, `Astra`, `Valkyr`, `Pyre`, `Kain` |
+| **Streetwear** | `Sable`, `SableHood`, `SableEcho`, `SableDusk`, `SableChrome`, `SableAsh`, `SableMint`, `SableIndigo`, `SableRuby`, `SableJade`, `SableAmber`, `SableFrost`, `SableRose` |
+| **Git Bot** | `GitBotWave`, `GitBotError`, `GitBotLove` |
+| **Badges & Props** | `StrawHat`, `CinderEdge`, `ScarletCross`, `ZombieSnarl` |
 
-Clone the repository.
+## Project Structure
+
+- `src/` — Next.js website and interactive sticker workbench
+- `packages/anistix/` — Reusable `anistix` React sticker library
+- `packages/anistix/src/index.ts` — Public package exports
+- `packages/anistix/src/assets/` — Sticker artwork
+
+## Local Development
+
+Use `pnpm` for all workspace commands:
 
 ```bash
-git clone https://github.com/holyarsenic/AniStix.git
-cd AniStix
-```
+# Install dependencies
+pnpm install --frozen-lockfile
 
-Install dependencies.
-
-```bash
-pnpm install
-```
-
-Start the development server.
-
-```bash
+# Start the website dev server
 pnpm dev
-```
 
-Open [localhost:3000](http://localhost:3000) to explore the sticker workbench.
-
-```bash
-pnpm build
+# Run ESLint
 pnpm lint
+
+# Run TypeScript type checks
+pnpm exec tsc --noEmit
+
+# Build the sticker package
+pnpm --filter anistix build
+
+# Run the full production build
+pnpm build
 ```
 
-## [06] // SYSTEM CONFIG
+## Contributing
 
-![Next.js](https://img.shields.io/badge/NEXT.JS-000000?style=for-the-badge&logo=nextdotjs)
-![React](https://img.shields.io/badge/REACT-00E5FF?style=for-the-badge&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TYPESCRIPT-C4A7FF?style=for-the-badge&logo=typescript&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/TAILWIND-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=black)
-![pnpm](https://img.shields.io/badge/PNPM-FFD580?style=for-the-badge&logo=pnpm&logoColor=black)
+Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md) before opening a pull request.
 
-### ✦ DIRECTORY
+## License
 
-```text
-AniStix/
-├── packages/
-│   └── anistix/        # Anime sticker library
-├── src/                # Web app and workbench
-├── package.json
-└── pnpm-workspace.yaml
----
+MIT License — see [LICENSE](./LICENSE) for details.
 
-<div align="center">
-
-`★ NO BORING INTERFACES ALLOWED ★`
-
-**✦ STAY PIXELATED. STAY ANIMATED. ✦**
-
-`// END OF TRANSMISSION_`
-
-</div>
+<p align="center">
+  <img src="./public/footer-anistix-fire.webp" alt="AniStix flames" width="100%" />
+</p>

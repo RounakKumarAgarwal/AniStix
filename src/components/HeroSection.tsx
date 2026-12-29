@@ -53,8 +53,8 @@ export function HeroSection() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
-          <div className="absolute left-1/2 top-[44%] h-[3px] w-[200vmax] -translate-x-1/2 -rotate-[14deg] bg-as-brand-red opacity-85" />
-          <div className="absolute left-1/2 top-[48%] h-[3px] w-[200vmax] -translate-x-1/2 -rotate-[14deg] bg-as-brand-cobalt opacity-85" />
+          <div className="absolute left-1/2 top-[44%] h-0.75 w-[200vmax] -translate-x-1/2 rotate-[-14deg] bg-as-brand-red opacity-85" />
+          <div className="absolute left-1/2 top-[48%] h-0.75 w-[200vmax] -translate-x-1/2 rotate-[-14deg] bg-as-brand-cobalt opacity-85" />
 
           <svg
             viewBox="0 0 24 24"

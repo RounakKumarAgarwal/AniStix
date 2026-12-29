@@ -223,7 +223,7 @@ export function InstallationSection() {
 
               {/* Soft Command Block */}
               <div className="flex items-center justify-between gap-3 rounded-xl border border-as-line-faint bg-as-well/55 px-4 py-3">
-                <code className="min-w-0 break-words font-mono text-xs font-semibold text-as-text-strong sm:text-[13px]">
+                <code className="min-w-0 wrap-break-word font-mono text-xs font-semibold text-as-text-strong sm:text-[13px]">
                   <span className="mr-2 select-none text-as-brand-cobalt in-[.dark]:text-blue-400">
                     $
                   </span>
@@ -270,7 +270,7 @@ export function InstallationSection() {
             </div>
 
             <div className="flex flex-1 items-center p-5">
-              <pre className="w-full whitespace-pre-wrap break-words rounded-xl border border-as-line-faint bg-as-well/55 p-4 font-mono text-xs leading-6 text-as-text-strong sm:text-[13px]">
+              <pre className="w-full whitespace-pre-wrap wrap-break-word rounded-xl border border-as-line-faint bg-as-well/55 p-4 font-mono text-xs leading-6 text-as-text-strong sm:text-[13px]">
                 <code>
                   <span className="text-as-brand-red in-[.dark]:text-rose-400">
                     import

@@ -104,7 +104,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                 key={item.q}
                 animate={{ y: !isOpen && isHovered ? -2 : 0 }}
                 transition={SPRING}
-                className={`relative overflow-hidden rounded-tl-[16px] rounded-tr-[4px] rounded-br-[16px] rounded-bl-[4px] border bg-as-surface in-[.dark]:bg-[#12121a] ${
+                className={`relative overflow-hidden rounded-tl-2xl rounded-tr-sm rounded-br-2xl rounded-bl-sm border bg-as-surface in-[.dark]:bg-[#12121a] ${
                   !isOpen && isHovered
                     ? "border-as-brand-cobalt in-[.dark]:border-blue-400"
                     : "border-as-line/85 in-[.dark]:border-white/12"
@@ -117,7 +117,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-as-brand-cobalt sm:px-5 sm:py-4 ${
+                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt sm:px-5 sm:py-4 ${
                     isOpen
                       ? "bg-as-brand-red text-white"
                       : "bg-transparent text-as-text-strong"
