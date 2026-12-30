@@ -13,7 +13,7 @@ import {
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { CopyButton } from "./CopyButton";
 
-type StageMode = "paper" | "studio" | "grid";
+type StageBackground = "paper" | "studio";
 
 interface DemoSticker {
   id: string;
@@ -54,17 +54,10 @@ const DEMO_STICKERS: DemoSticker[] = [
   },
 ];
 
-const STAGE_MODES: Array<{ id: StageMode; label: string }> = [
+const STAGE_BACKGROUNDS: Array<{ id: StageBackground; label: string }> = [
   { id: "paper", label: "Paper" },
   { id: "studio", label: "Studio" },
-  { id: "grid", label: "Grid" },
 ];
-
-const STAGE_CLASSES: Record<StageMode, string> = {
-  paper: "as-ground-paper",
-  studio: "as-ground-studio",
-  grid: "as-checkerboard",
-};
 
 const SPRING = {
   type: "spring" as const,
@@ -74,211 +67,206 @@ const SPRING = {
 };
 
 export function DropInPreviewSection() {
-  const [activeId, setActiveId] = useState<string>(DEMO_STICKERS[0].id);
-  const [size, setSize] = useState<number>(132);
-  const [stage, setStage] = useState<StageMode>("paper");
+  const [activeId, setActiveId] = useState<string>("noodle-panic");
+  const [size, setSize] = useState<number>(148);
+  const [stageBg, setStageBg] = useState<StageBackground>("studio");
 
   const active =
     DEMO_STICKERS.find((item) => item.id === activeId) ?? DEMO_STICKERS[0];
   const ActiveSticker = active.Component;
 
-  const tsxSnippet = `import { ${active.componentName} } from "anistix";
-
-export function Badge() {
-  return <${active.componentName} size={${size}} />;
-}`;
+  const tsxSnippet = `import { ${active.componentName} } from "anistix";\n\n<${active.componentName} size={${size}} />`;
+  const stageGroundClass =
+    stageBg === "paper" ? "as-ground-paper" : "as-ground-studio";
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-        <div className="overflow-hidden rounded-3xl border-2 border-[#09090b] bg-as-surface in-[.dark]:border-white/18 in-[.dark]:bg-[#12121a]">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left: Code & Copy */}
-            <div className="flex flex-col justify-between gap-6 border-b-2 border-[#09090b] p-6 sm:p-8 lg:col-span-6 lg:border-r-2 lg:border-b-0 in-[.dark]:border-white/15">
-              <div>
-                <div className="inline-flex items-center gap-2">
-                  <span className="inline-block size-2 rounded-full bg-as-brand-red" />
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-as-brand-cobalt in-[.dark]:text-blue-400">
-                    Drop-in React component
+      <section
+        aria-labelledby="live-demo-heading"
+        className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-12"
+      >
+        {/* Centered Heading matching Common Questions & Installation */}
+        <div className="mb-8 flex items-center justify-center gap-3">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 28 20"
+            className="h-4 w-6 shrink-0 text-as-brand-red"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          >
+            <path d="M4 4l10 12" />
+            <path d="M16 2l8 12" />
+          </svg>
+          <h2
+            id="live-demo-heading"
+            className="text-balance text-center text-3xl font-black uppercase tracking-tight text-as-text-strong sm:text-4xl"
+          >
+            Try It Live
+          </h2>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 28 20"
+            className="h-4 w-6 shrink-0 text-as-brand-cobalt"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          >
+            <path d="M24 4L14 16" />
+            <path d="M12 2L4 14" />
+          </svg>
+        </div>
+
+        <div className="rounded-3xl border-2 border-[#09090b] bg-as-surface p-5 sm:p-6 in-[.dark]:border-white/25">
+          {/* Header matching Sticker Preview Modal */}
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-as-line-faint pb-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-lg font-black uppercase tracking-tight text-as-text-strong sm:text-xl">
+                {active.label}
+              </h2>
+              <span className="rounded-lg bg-as-brand-cobalt px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                {active.pack}
+              </span>
+            </div>
+
+            <Link
+              href="/stickers"
+              className="group inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border-2 border-[#121218] bg-as-brand-red px-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-as-brand-red-hover in-[.dark]:border-[#09090e]"
+            >
+              <span>All 62 Stickers</span>
+              <ArrowUpRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+
+          {/* 2-Column Body matching Sticker Preview Modal */}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_1.15fr] md:items-stretch md:gap-6">
+            {/* Left: Live Sticker Stage */}
+            <div
+              className={`flex h-60 items-center justify-center overflow-hidden rounded-2xl border-2 border-as-line p-4 sm:h-64 md:h-auto md:min-h-80 ${stageGroundClass}`}
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.id}
+                  initial={{ opacity: 0, scale: 0.9, rotate: -4 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, rotate: 4 }}
+                  transition={SPRING}
+                >
+                  <ActiveSticker size={size} aria-label={active.label} />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Right: Controls + Usage */}
+            <div className="flex min-w-0 flex-col justify-between gap-4">
+              {/* Controls Card */}
+              <div className="space-y-4 rounded-2xl border border-as-line-faint bg-as-well/55 p-4">
+                <label className="flex items-center gap-3">
+                  <span className="w-24 shrink-0 text-xs font-bold uppercase tracking-wider text-as-text-faint">
+                    Size
+                  </span>
+                  <input
+                    type="range"
+                    min={72}
+                    max={184}
+                    step={4}
+                    value={size}
+                    onChange={(e) => setSize(Number(e.target.value))}
+                    className="h-1.5 min-w-0 flex-1 cursor-pointer accent-as-brand-red"
+                  />
+                  <span className="w-13 shrink-0 rounded-md border border-as-line-faint bg-as-surface py-0.5 text-center font-mono text-xs font-bold text-as-text-strong">
+                    {size}px
+                  </span>
+                </label>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-as-text-faint">
+                    Background
+                  </span>
+                  <div className="flex items-center gap-2.5">
+                    {STAGE_BACKGROUNDS.map((bg) => {
+                      const isActive = stageBg === bg.id;
+                      const swatchClass =
+                        bg.id === "paper" ? "bg-[#ffffff]" : "bg-[#09090b]";
+                      return (
+                        <button
+                          key={bg.id}
+                          type="button"
+                          onClick={() => setStageBg(bg.id)}
+                          aria-label={`${bg.label} background`}
+                          title={bg.label}
+                          className={`size-6.5 cursor-pointer rounded-full border border-black/25 in-[.dark]:border-white/45 ${swatchClass} ${
+                            isActive
+                              ? "ring-2 ring-as-brand-cobalt ring-offset-2 ring-offset-as-surface"
+                              : "opacity-80 hover:opacity-100"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-as-text-faint">
+                    Sticker
+                  </span>
+                  <div
+                    role="group"
+                    aria-label="Choose demo sticker"
+                    className="flex flex-wrap items-center gap-1.5"
+                  >
+                    {DEMO_STICKERS.map((item) => {
+                      const isActive = item.id === active.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => setActiveId(item.id)}
+                          className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold ${
+                            isActive
+                              ? "border-as-brand-red bg-as-brand-red text-white"
+                              : "border-as-line-faint bg-as-surface text-as-text-strong hover:border-as-brand-cobalt"
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Usage Card */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-as-text-faint">
+                    Usage
+                  </span>
+                  <span className="font-mono text-[11px] font-medium text-as-text-faint">
+                    Live TSX Preview
                   </span>
                 </div>
 
-                <h2 className="mt-3 text-3xl font-black uppercase leading-[0.95] tracking-tight text-as-text-strong sm:text-4xl">
-                  One import.
-                  <span className="block text-as-brand-red">Zero bloat.</span>
-                </h2>
-
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-as-text">
-                  Import stickers by name with tree-shakeable ESM exports. Pick a
-                  sticker and adjust size to preview the live TSX snippet.
-                </p>
-
-                {/* Live TSX Window */}
-                <div className="mt-6 overflow-hidden rounded-2xl border-2 border-[#09090b] bg-[#0f1016] text-zinc-100 in-[.dark]:border-white/18">
-                  <div className="flex items-center justify-between gap-3 border-b border-white/12 bg-[#171822] px-4 py-2.5">
-                    <div className="flex items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="size-2.5 rounded-full bg-as-brand-red"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="size-2.5 rounded-full bg-as-brand-cobalt"
-                      />
-                      <span className="ml-1 font-mono text-[11px] font-semibold text-zinc-300">
-                        Badge.tsx
-                      </span>
-                    </div>
+                <div className="overflow-hidden rounded-2xl border border-as-line-faint bg-as-well/55">
+                  <div className="flex items-center justify-between gap-2 border-b border-as-line-faint px-3.5 py-2">
+                    <span className="min-w-0 truncate font-mono text-[11px] font-semibold text-as-text-faint">
+                      &lt;{active.componentName} /&gt;
+                    </span>
                     <CopyButton
                       text={tsxSnippet}
-                      label="Copy TSX"
+                      label="Copy code"
+                      copiedLabel="Copied!"
                       variant="primary"
-                      className="h-7 rounded-md border-white/15 bg-as-brand-red px-2.5 text-[11px] font-bold text-white hover:bg-as-brand-red-hover"
+                      className="h-7 shrink-0 rounded-lg px-2.5 text-[11px] font-semibold"
                     />
                   </div>
-                  <pre className="overflow-x-auto px-4 py-4 font-mono text-xs leading-relaxed text-zinc-100 sm:text-[13px]">
-                    <code>
-                      <span className="text-red-400">import</span>{" "}
-                      <span className="text-zinc-300">{"{ "}</span>
-                      <span className="font-bold text-white">
-                        {active.componentName}
-                      </span>
-                      <span className="text-zinc-300">{" }"}</span>{" "}
-                      <span className="text-red-400">from</span>{" "}
-                      <span className="text-blue-300">&quot;anistix&quot;</span>;
-                      {"\n\n"}
-                      <span className="text-red-400">export function</span>{" "}
-                      <span className="text-white">Badge</span>() {"{"}
-                      {"\n"}
-                      {"  "}
-                      <span className="text-red-400">return</span>{" "}
-                      <span className="text-zinc-300">&lt;</span>
-                      <span className="font-bold text-blue-300">
-                        {active.componentName}
-                      </span>{" "}
-                      <span className="text-zinc-200">size</span>=
-                      <span className="text-zinc-300">{"{"}</span>
-                      <span className="font-bold text-red-300">{size}</span>
-                      <span className="text-zinc-300">{"}"}</span>{" "}
-                      <span className="text-zinc-300">/&gt;;</span>
-                      {"\n"}
-                      {"}"}
-                    </code>
+                  <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-5 text-as-text-strong">
+                    <code>{tsxSnippet}</code>
                   </pre>
                 </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-as-text-faint">
-                  Pack: {active.pack}
-                </span>
-                <Link
-                  href="/stickers"
-                  className="group inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-as-text-strong hover:text-as-brand-cobalt"
-                >
-                  <span>Open full workbench</span>
-                  <ArrowUpRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right: Live Interactive Stage */}
-            <div className="flex flex-col p-6 sm:p-8 lg:col-span-6">
-              {/* Stage Mode Switcher */}
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-as-text-faint">
-                  Live stage
-                </span>
-                <div
-                  role="group"
-                  aria-label="Preview stage background"
-                  className="inline-flex rounded-lg border border-as-line bg-as-well p-0.5 in-[.dark]:border-white/15"
-                >
-                  {STAGE_MODES.map((mode) => {
-                    const isActive = stage === mode.id;
-                    return (
-                      <button
-                        key={mode.id}
-                        type="button"
-                        aria-pressed={isActive}
-                        onClick={() => setStage(mode.id)}
-                        className={`cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider transition-colors ${
-                          isActive
-                            ? "bg-as-brand-cobalt text-white"
-                            : "text-as-text hover:text-as-text-strong"
-                        }`}
-                      >
-                        {mode.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Sticker Display Well */}
-              <div
-                className={`mt-4 flex min-h-56 flex-1 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#09090b] p-6 transition-colors duration-200 in-[.dark]:border-white/18 ${STAGE_CLASSES[stage]}`}
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={active.id}
-                    initial={{ opacity: 0, scale: 0.88, rotate: -4 }}
-                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                    exit={{ opacity: 0, scale: 0.88, rotate: 4 }}
-                    transition={SPRING}
-                  >
-                    <ActiveSticker size={size} aria-label={active.label} />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Size Slider */}
-              <div className="mt-5 flex items-center gap-3">
-                <label
-                  htmlFor="dropin-size-slider"
-                  className="shrink-0 font-mono text-[11px] font-bold uppercase tracking-wider text-as-text-faint"
-                >
-                  Size
-                </label>
-                <input
-                  id="dropin-size-slider"
-                  type="range"
-                  min={72}
-                  max={180}
-                  step={4}
-                  value={size}
-                  onChange={(e) => setSize(Number(e.target.value))}
-                  className="h-2 flex-1 cursor-pointer accent-as-brand-red"
-                />
-                <span className="w-12 shrink-0 text-right font-mono text-xs font-bold text-as-text-strong">
-                  {size}px
-                </span>
-              </div>
-
-              {/* Quick Sticker Switcher */}
-              <div
-                role="group"
-                aria-label="Choose preview sticker"
-                className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"
-              >
-                {DEMO_STICKERS.map((item) => {
-                  const isActive = item.id === active.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => setActiveId(item.id)}
-                      className={`cursor-pointer truncate rounded-xl border-2 px-2.5 py-2 text-xs font-extrabold tracking-tight transition-colors ${
-                        isActive
-                          ? "border-[#09090b] bg-as-brand-red text-white in-[.dark]:border-white/25"
-                          : "border-as-line bg-as-well/70 text-as-text-strong hover:border-as-brand-cobalt in-[.dark]:border-white/12 in-[.dark]:hover:border-blue-400"
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
               </div>
             </div>
           </div>
