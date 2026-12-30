@@ -15,7 +15,7 @@ const FOOTER_SPRING = {
 export function Footer() {
   return (
     <MotionConfig reducedMotion="user">
-      <footer className="relative z-10 mt-auto w-full pb-4 sm:pb-6">
+      <footer className="relative z-10 mt-auto w-full pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6">
         <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
           <div className="overflow-hidden rounded-2xl sm:rounded-3xl">
             {/* Top Flame Artwork */}
@@ -26,22 +26,22 @@ export function Footer() {
                 width={2172}
                 height={290}
                 unoptimized
-                className="pointer-events-none block aspect-[2172/290] w-full select-none object-cover object-top"
+                className="pointer-events-none block h-auto w-full select-none"
               />
             </div>
 
             {/* Solid Red Editorial Body */}
-            <div className="relative z-10 -mt-px bg-[#d0231e] px-5 pt-5 pb-6 text-[#fafaf9] sm:px-10 sm:pt-7 sm:pb-8">
+            <div className="relative z-10 -mt-px bg-[#d0231e] px-4 pt-5 pb-6 text-[#fafaf9] min-[360px]:px-5 sm:px-8 sm:pt-7 sm:pb-8 lg:px-10">
             {/* Upper Level: Statement + Left-Aligned Links */}
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-12 md:items-start">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={FOOTER_SPRING}
-                className="lg:col-span-7"
+                className="min-w-0 md:col-span-6 lg:col-span-7"
               >
-                <h2 className="max-w-md text-3xl font-black uppercase leading-[0.94] tracking-tight text-[#fafaf9] sm:text-4xl lg:text-5xl">
+                <h2 className="max-w-md text-balance text-3xl font-black uppercase leading-[0.94] tracking-tight text-[#fafaf9] sm:text-4xl lg:text-5xl">
                   Let&apos;s make something cool.
                 </h2>
 
@@ -65,7 +65,7 @@ export function Footer() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ ...FOOTER_SPRING, delay: 0.06 }}
-                className="grid grid-cols-2 gap-8 lg:col-span-5"
+                className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 md:col-span-6 lg:col-span-5"
               >
                 <div>
                   <h3 className="text-xs font-black uppercase tracking-[0.16em] text-[#fafaf9] underline decoration-[#fafaf9]/45 decoration-2 underline-offset-4">
@@ -163,16 +163,16 @@ export function Footer() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ ...FOOTER_SPRING, delay: 0.1 }}
-              className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+              className="flex flex-col justify-between gap-x-6 gap-y-4 sm:flex-row sm:flex-wrap sm:items-end"
             >
               <Link
                 href="/"
-                className="inline-block text-5xl font-black uppercase leading-[0.82] tracking-tighter text-[#fafaf9] sm:text-6xl lg:text-7xl"
+                className="inline-block w-fit max-w-full text-[clamp(2.25rem,13vw,3rem)] font-black uppercase leading-[0.82] tracking-tighter text-[#fafaf9] sm:text-6xl lg:text-7xl"
               >
                 ANISTIX
               </Link>
 
-              <div className="flex flex-col items-start gap-1 text-xs font-bold text-[#fafaf9] sm:items-end sm:text-right">
+              <div className="flex min-w-0 flex-col items-start gap-1 text-xs font-bold text-[#fafaf9] sm:ml-auto sm:items-end sm:text-right">
                 <p>Expressive anime stickers for the web.</p>
                 <p className="font-mono text-[11px] font-semibold tracking-tight text-[#fafaf9]">
                   &copy; 2026 AniStix &middot; MIT License

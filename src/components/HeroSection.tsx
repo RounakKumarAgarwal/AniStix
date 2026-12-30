@@ -47,7 +47,7 @@ export function HeroSection() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative flex flex-col justify-center overflow-hidden pt-24 pb-8 text-as-text-strong sm:min-h-[88svh] sm:pt-20 sm:pb-10 lg:min-h-[92dvh]">
+      <section className="relative flex min-h-dvh flex-col justify-center overflow-hidden pt-24 pb-8 text-as-text-strong sm:pt-20 sm:pb-10">
         {/* Thin Red & Blue Diagonal Accents */}
         <div
           aria-hidden="true"

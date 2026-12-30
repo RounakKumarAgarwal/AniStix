@@ -217,7 +217,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={SPRING}
-            className="mx-auto flex max-w-240 items-center justify-between px-4 sm:px-6"
+            className="mx-auto flex max-w-240 items-center justify-between px-4 max-[360px]:px-3 sm:px-6"
           >
             {/* Die-Cut Anime Sword Sticker Navbar */}
             <div className={`pointer-events-auto flex w-full items-center ${SWORD_STICKER_SHADOW}`}>
@@ -233,7 +233,7 @@ export function Navbar() {
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className={`group relative flex h-9 shrink-0 items-center gap-2 border-y-2 bg-[#14141c] px-3 text-white focus-visible:outline-2 focus-visible:outline-offset-2px focus-visible:outline-as-brand-red sm:h-10 sm:px-4 ${INK_BORDER}`}
+                className={`group relative flex h-9 shrink-0 items-center gap-2 border-y-2 bg-[#14141c] px-3 text-white max-[360px]:gap-1.5 max-[360px]:px-2 focus-visible:outline-2 focus-visible:outline-offset-2px focus-visible:outline-as-brand-red sm:h-10 sm:px-4 ${INK_BORDER}`}
               >
                 <Image
                   src="/icon.svg"
@@ -258,7 +258,7 @@ export function Navbar() {
 
               {/* Two-Tone Silver Blade & Navigation */}
               <div
-                className={`relative flex h-9 flex-1 items-center justify-between overflow-hidden border-y-2 bg-[#f1f5f9] px-2 sm:h-10 sm:justify-center sm:px-4 in-[.dark]:bg-[#272b3a] ${INK_BORDER}`}
+                className={`relative flex h-9 min-w-0 flex-1 items-center justify-between overflow-hidden border-y-2 bg-[#f1f5f9] px-2 max-[360px]:px-1 sm:h-10 sm:justify-center sm:px-4 in-[.dark]:bg-[#272b3a] ${INK_BORDER}`}
               >
                 <span
                   aria-hidden="true"
@@ -306,7 +306,7 @@ export function Navbar() {
                   aria-expanded={mobileOpen}
                   aria-controls="mobile-nav-drawer"
                   aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                  className={`relative z-10 ml-auto inline-flex h-6.5 w-7.5 cursor-pointer items-center justify-center rounded-sm border bg-as-brand-red text-white transition-transform active:scale-95 sm:hidden ${INK_BORDER}`}
+                  className={`relative z-10 ml-auto inline-flex h-6.5 w-7.5 shrink-0 cursor-pointer items-center justify-center rounded-sm border bg-as-brand-red text-white transition-transform active:scale-95 sm:hidden ${INK_BORDER}`}
                 >
                   {mobileOpen ? (
                     <X className="size-3.5" />
@@ -319,7 +319,7 @@ export function Navbar() {
               {/* Royal Blue Stats, Theme Toggle & Sword Tip */}
               <div className="flex h-9 shrink-0 items-stretch sm:h-10">
                 <div
-                  className={`relative flex items-center gap-2.5 overflow-hidden border-y-2 border-l-2 bg-[#1d4ed8] pl-3 pr-2.5 text-white sm:gap-3 sm:pl-4 sm:pr-2.5 in-[.dark]:bg-[#1e40af] ${INK_BORDER}`}
+                  className={`relative flex items-center gap-2.5 overflow-hidden border-y-2 border-l-2 bg-[#1d4ed8] pl-3 pr-2.5 text-white max-[360px]:gap-1.5 max-[360px]:pl-2 max-[360px]:pr-1.5 sm:gap-3 sm:pl-4 sm:pr-2.5 in-[.dark]:bg-[#1e40af] ${INK_BORDER}`}
                 >
                   <span
                     aria-hidden="true"
@@ -337,7 +337,7 @@ export function Navbar() {
                   >
                     <GitHubIcon />
                     <Star
-                      className="size-3 shrink-0 fill-white text-white"
+                      className="size-3 shrink-0 fill-white text-white max-[360px]:hidden"
                       aria-hidden="true"
                     />
                     <AnimatePresence mode="wait" initial={false}>
@@ -347,7 +347,7 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -3 }}
                         transition={{ duration: 0.18 }}
-                        className="font-mono text-xs font-bold text-white"
+                        className="font-mono text-xs font-bold text-white max-[320px]:hidden"
                       >
                         {formatStat(stats.stars)}
                       </motion.span>
@@ -400,7 +400,7 @@ export function Navbar() {
           {/* Responsive Mobile Dropdown */}
           <AnimatePresence>
             {mobileOpen && (
-              <div className="mx-auto mt-2.5 max-w-240 px-4 sm:hidden">
+              <div className="mx-auto mt-2.5 max-w-240 px-4 max-[360px]:px-3 sm:hidden">
                 <motion.nav
                   id="mobile-nav-drawer"
                   aria-label="Mobile"
@@ -408,7 +408,7 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.98 }}
                   transition={SPRING}
-                  className={`pointer-events-auto flex flex-col gap-1.5 rounded-xl border-2 bg-[#f1f5f9] p-2.5 shadow-[0_4px_0_rgba(18,18,24,0.14)] in-[.dark]:bg-[#1c1f2b] in-[.dark]:shadow-[0_5px_0_rgba(0,0,0,0.45)] ${INK_BORDER}`}
+                  className={`pointer-events-auto flex max-h-[calc(100dvh-4.5rem)] flex-col gap-1.5 overflow-y-auto overscroll-contain rounded-xl border-2 bg-[#f1f5f9] p-2.5 [&>*]:shrink-0 shadow-[0_4px_0_rgba(18,18,24,0.14)] in-[.dark]:bg-[#1c1f2b] in-[.dark]:shadow-[0_5px_0_rgba(0,0,0,0.45)] ${INK_BORDER}`}
                 >
                   {NAV_LINKS.map((link) => {
                     const isCurrentRoute = activeRouteHref === link.href;

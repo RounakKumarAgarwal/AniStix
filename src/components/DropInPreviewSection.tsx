@@ -141,7 +141,7 @@ export function DropInPreviewSection() {
           </div>
 
           {/* 2-Column Body matching Sticker Preview Modal */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_1.15fr] md:items-stretch md:gap-6">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-stretch md:gap-6">
             {/* Left: Live Sticker Stage */}
             <div
               className={`flex h-60 items-center justify-center overflow-hidden rounded-2xl border-2 border-as-line p-4 sm:h-64 md:h-auto md:min-h-80 ${stageGroundClass}`}

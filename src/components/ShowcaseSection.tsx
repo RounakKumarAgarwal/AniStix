@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import type { ComponentType } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   BestLife,
   CaughtABug,
@@ -24,7 +24,10 @@ import {
   ZombieSnarl,
   type StickerProps,
 } from "anistix";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
+import { toast, Toaster } from "sonner";
+
+const COPY_TOASTER_ID = "showcase-copy";
 
 const SPRING = {
   type: "spring" as const,
@@ -261,24 +264,18 @@ function StickerNode({
 }
 
 export function ShowcaseSection() {
-  const [copiedName, setCopiedName] = useState<string | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
-
   async function handleCopySnippet(componentName: string) {
+    const snippet = `<${componentName} size={120} />`;
+    const options = { toasterId: COPY_TOASTER_ID };
+
     try {
-      await navigator.clipboard.writeText(`<${componentName} size={120} />`);
-      setCopiedName(componentName);
-      if (timerRef.current) clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => setCopiedName(null), 1800);
+      await navigator.clipboard.writeText(snippet);
     } catch {
-      // Clipboard blocked
+      toast.error("Couldn’t copy sticker code", options);
+      return;
     }
+
+    toast.success(`Copied ${snippet}`, options);
   }
 
   return (
@@ -302,7 +299,7 @@ export function ShowcaseSection() {
             className="pointer-events-none absolute inset-0 z-15 hidden lg:block"
           >
             {/* Blue annotation near upper-left pointing up-left toward Ryujin / CinderEdge */}
-            <div className="absolute left-[13%] top-[20%] flex items-center gap-1 font-hand text-base text-as-brand-cobalt -rotate-4 in-[.dark]:text-blue-400">
+            <div className="absolute left-[11%] top-[24%] flex items-center gap-1 font-hand text-base text-as-brand-cobalt -rotate-4 in-[.dark]:text-blue-400">
               <svg
                 viewBox="0 0 36 22"
                 className="h-4 w-7 stroke-as-brand-cobalt in-[.dark]:stroke-blue-400"
@@ -525,29 +522,25 @@ export function ShowcaseSection() {
             </motion.button>
           </div>
         </div>
-
-        {/* Accessible Toast Notification on Sticker Copy */}
-        <div
-          aria-live="polite"
-          className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4"
-        >
-          <AnimatePresence>
-            {copiedName && (
-              <motion.div
-                key={copiedName}
-                initial={{ opacity: 0, y: 12, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                transition={SPRING}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-[#09090b] bg-as-brand-cobalt px-4 py-2 font-mono text-xs font-bold text-white shadow-[0_4px_0_rgba(9,9,11,0.2)] in-[.dark]:border-white/25"
-              >
-                <Check className="size-3.5 shrink-0" strokeWidth={2.8} />
-                <span>Copied &lt;{copiedName} size=&#123;120&#125; /&gt;</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
       </section>
+      <Toaster
+        id={COPY_TOASTER_ID}
+        containerAriaLabel="Sticker copy notifications"
+        position="bottom-center"
+        offset={20}
+        duration={1800}
+        visibleToasts={1}
+        toastOptions={{
+          unstyled: true,
+          classNames: {
+            toast:
+              "flex w-full items-center gap-2 rounded-xl border-2 border-[#09090b] px-4 py-2 font-mono text-xs font-bold text-white shadow-[0_4px_0_rgba(9,9,11,0.2)] in-[.dark]:border-white/25",
+            success: "bg-as-brand-cobalt",
+            error: "bg-as-brand-red",
+            icon: "shrink-0 [&>svg]:size-3.5",
+          },
+        }}
+      />
     </MotionConfig>
   );
 }

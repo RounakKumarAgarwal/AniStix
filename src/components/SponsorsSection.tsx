@@ -4,7 +4,7 @@ export function SponsorsSection() {
       id="sponsor"
       className="mx-auto w-full max-w-5xl scroll-mt-24 px-4 py-10 sm:px-6"
     >
-      <div className="rounded-3xl border-2 border-[#09090b] bg-[#1e40af] px-6 py-10 text-white sm:px-10 sm:py-14 in-[.dark]:border-white/20">
+      <div className="rounded-3xl border-2 border-[#09090b] bg-[#1e40af] px-4 py-10 text-white sm:px-10 sm:py-14 in-[.dark]:border-white/20">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <h2 className="text-4xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl">
@@ -33,7 +33,7 @@ export function SponsorsSection() {
           </div>
         </div>
 
-        <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
           {[1, 2, 3, 4, 5, 6].map((slot) => (
             <a
               key={slot}
@@ -41,7 +41,7 @@ export function SponsorsSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Available sponsorship slot — DM @holyarsenic on X"
-              className="group relative flex h-34 flex-col items-center justify-center gap-2.5 rounded-2xl p-4 text-center text-white transition-transform duration-150 ease-out hover:-translate-y-1 hover:scale-[1.02] active:scale-[0.98]"
+              className="group relative flex min-h-34 min-w-0 flex-col items-center justify-center gap-2.5 rounded-2xl p-3 text-center sm:p-4 text-white transition-transform duration-150 ease-out hover:-translate-y-1 hover:scale-[1.02] active:scale-[0.98]"
             >
               <svg
                 aria-hidden="true"
