@@ -17,8 +17,8 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 const HERO_STICKERS = [
   { id: "nah-larp", Component: NahLarp, size: 102, className: "left-3 -top-6 hidden -rotate-12 sm:block sm:scale-90 md:scale-100" },
   { id: "buffering", Component: Buffering, size: 98, className: "right-4 -top-5 hidden rotate-12 sm:block sm:scale-90 md:scale-100" },
-  { id: "ashen-vow", Component: AshenVow, size: 120, className: "-left-10 top-[36%] hidden -rotate-8 md:block lg:-left-16" },
-  { id: "jinx", Component: Jinx, size: 122, className: "-right-10 top-[32%] hidden rotate-9 md:block lg:-right-16" },
+  { id: "ashen-vow", Component: AshenVow, size: 120, className: "-left-6 top-[38%] hidden -rotate-8 scale-75 md:block lg:-left-16 lg:scale-100" },
+  { id: "jinx", Component: Jinx, size: 122, className: "-right-6 top-[34%] hidden rotate-9 scale-75 md:block lg:-right-16 lg:scale-100" },
   { id: "akari", Component: Akari, size: 104, className: "left-8 -bottom-6 hidden rotate-10 sm:block" },
   { id: "noodle-panic", Component: NoodlePanic, size: 100, className: "right-8 -bottom-6 hidden -rotate-7 sm:block sm:scale-90 md:scale-100" },
 ] as const;
@@ -47,7 +47,7 @@ export function HeroSection() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative flex min-h-dvh flex-col justify-center overflow-hidden text-as-text-strong">
+      <section className="relative flex flex-col justify-center overflow-hidden pt-24 pb-8 text-as-text-strong sm:min-h-[88svh] sm:pt-20 sm:pb-10 lg:min-h-[92dvh]">
         {/* Thin Red & Blue Diagonal Accents */}
         <div
           aria-hidden="true"
@@ -82,7 +82,7 @@ export function HeroSection() {
           </svg>
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 pt-20 pb-12 text-center sm:px-6 sm:pt-24 sm:pb-16">
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 pt-4 pb-6 text-center sm:px-6 sm:pt-12 sm:pb-10">
           {/* Main Artwork + Static Surrounding Stickers */}
           <div className="relative w-full max-w-4xl">
             {HERO_STICKERS.map(({ id, Component, size, className }) => (

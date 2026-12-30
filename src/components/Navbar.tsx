@@ -147,7 +147,7 @@ function MinimalThemeIconButton() {
       whileHover={{ scale: 1.08, rotate: dark ? -14 : 14 }}
       whileTap={{ scale: 0.92 }}
       transition={SPRING}
-      className="flex size-6.5 shrink-0 cursor-pointer items-center justify-center rounded-md bg-white/14 text-white hover:bg-white/24 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="flex size-6.5 shrink-0 cursor-pointer items-center justify-center rounded-md bg-white/14 text-white hover:bg-white/24 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
     >
       <AnimatePresence mode="wait" initial={false}>
         {dark ? (
@@ -209,6 +209,10 @@ export function Navbar() {
     <MotionConfig reducedMotion="user">
       <LayoutGroup id="anistix-capsule-navbar">
         <header className="pointer-events-none fixed inset-x-0 top-0 z-30 pt-3">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-16 bg-linear-to-b from-as-canvas/90 via-as-canvas/45 to-transparent"
+          />
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -315,7 +319,7 @@ export function Navbar() {
               {/* Royal Blue Stats, Theme Toggle & Sword Tip */}
               <div className="flex h-9 shrink-0 items-stretch sm:h-10">
                 <div
-                  className={`relative flex items-center gap-2.5 overflow-hidden border-y-2 border-l-2 bg-[#1d4ed8] pl-3 pr-2 text-white sm:gap-3 sm:pl-4 sm:pr-2.5 in-[.dark]:bg-[#1e40af] ${INK_BORDER}`}
+                  className={`relative flex items-center gap-2.5 overflow-hidden border-y-2 border-l-2 bg-[#1d4ed8] pl-3 pr-2.5 text-white sm:gap-3 sm:pl-4 sm:pr-2.5 in-[.dark]:bg-[#1e40af] ${INK_BORDER}`}
                 >
                   <span
                     aria-hidden="true"
