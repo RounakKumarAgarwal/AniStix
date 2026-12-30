@@ -1,11 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 
 export interface FaqItem {
   q: string;
   a: string;
+}
+
+const INLINE_CODE_PATTERN =
+  /(import \{ Jinx \} from "anistix"|pnpm add anistix|npm i anistix|sideEffects: false|className|\.svg|\bsize\b)/g;
+
+function renderFormattedAnswer(text: string): ReactNode[] {
+  return text.split(INLINE_CODE_PATTERN).map((part, idx) => {
+    if (idx % 2 === 1) {
+      return (
+        <code
+          key={`${part}-${idx}`}
+          className="rounded-md border border-as-line/80 bg-as-well px-1.5 py-0.5 font-mono text-[12px] font-semibold text-as-text-strong in-[.dark]:border-white/15 in-[.dark]:bg-white/10"
+        >
+          {part}
+        </code>
+      );
+    }
+    return part;
+  });
 }
 
 const SPRING = {
@@ -155,7 +174,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                       className="overflow-hidden bg-as-surface in-[.dark]:bg-[#12121a]"
                     >
                       <p className="px-4 py-3.5 text-sm leading-relaxed text-as-text sm:px-5 sm:py-4 sm:pl-15">
-                        {item.a}
+                        {renderFormattedAnswer(item.a)}
                       </p>
                     </motion.div>
                   )}

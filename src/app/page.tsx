@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DropInPreviewSection } from "@/components/DropInPreviewSection";
 import { FaqSection } from "@/components/FaqSection";
 import { HeroSection } from "@/components/HeroSection";
 import { ShowcaseSection } from "@/components/ShowcaseSection";
@@ -58,31 +59,37 @@ export default function Home() {
       {/* Band 1: ANISTIX Sticker Playground Showcase */}
       <ShowcaseSection />
 
-      {/* Band 2: 5xl Dark Blue — Sponsor */}
-      <section id="sponsor" className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-        <div className="rounded-3xl border-2 border-[#09090b] bg-[#1e40af] px-6 py-10 text-white sm:px-10 sm:py-14">
+      {/* Band 2: Live Drop-in React Code & Preview */}
+      <DropInPreviewSection />
+
+      {/* Band 3: 5xl Dark Blue — Sponsor */}
+      <section
+        id="sponsor"
+        className="mx-auto w-full max-w-5xl scroll-mt-24 px-4 py-10 sm:px-6"
+      >
+        <div className="rounded-3xl border-2 border-[#09090b] bg-[#1e40af] px-6 py-10 text-white sm:px-10 sm:py-14 in-[.dark]:border-white/20">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <h2 className="text-4xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl">
                 Sponsors
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#dbeafe]">
-                Support Anistix and get your brand featured on our website. Become a sponsor and reach a community of React and Next.js developers.
+                Support AniStix and get your brand featured on our website. Become a sponsor and reach a community of React and Next.js developers.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="grid w-full shrink-0 grid-cols-1 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
               <a
                 href="https://x.com/holyarsenic"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center rounded-xl border-2 border-[#09090b] bg-white px-4 text-xs font-extrabold uppercase tracking-wider text-[#09090b] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.97]"
+                className="inline-flex h-10 w-full items-center justify-center rounded-xl border-2 border-[#09090b] bg-white px-4 text-xs font-extrabold uppercase tracking-wider text-[#09090b] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.97] sm:w-auto"
               >
                 DM @holyarsenic on X
               </a>
               <a
-                href="mailto:rohankamat7986@gmail.com?subject=Sponsor%20AniStix"
-                className="inline-flex h-10 items-center justify-center rounded-xl border-2 border-[#09090b] bg-[#09090b] px-4 text-xs font-extrabold uppercase tracking-wider text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-as-brand-red active:scale-[0.97]"
+                href="mailto:ayushsoni98877@gmail.com?subject=Sponsor%20AniStix"
+                className="inline-flex h-10 w-full items-center justify-center rounded-xl border-2 border-[#09090b] bg-[#09090b] px-4 text-xs font-extrabold uppercase tracking-wider text-white transition-transform duration-150 hover:-translate-y-0.5 hover:bg-as-brand-red active:scale-[0.97] sm:w-auto"
               >
                 Email us
               </a>
@@ -149,7 +156,7 @@ export default function Home() {
       </section>
 
       {/* FAQ Section on normal canvas background */}
-      <section id="faq" className="relative text-as-text-strong">
+      <section id="faq" className="relative scroll-mt-24 text-as-text-strong">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
           <div className="mb-8 flex items-center justify-center gap-3">
             <svg

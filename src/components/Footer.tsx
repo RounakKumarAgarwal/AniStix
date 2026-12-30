@@ -15,7 +15,7 @@ const FOOTER_SPRING = {
 export function Footer() {
   return (
     <MotionConfig reducedMotion="user">
-      <footer className="relative z-10 mt-auto w-full">
+      <footer className="relative z-10 mt-auto w-full pb-4 sm:pb-6">
         <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
           <div className="overflow-hidden rounded-2xl sm:rounded-3xl">
             {/* Top Flame Artwork */}
@@ -52,7 +52,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     whileHover={{ x: 3 }}
                     transition={FOOTER_SPRING}
-                    className="group inline-flex items-center gap-1.5 border-b-2 border-[#09090b] pb-0.5 text-sm font-black uppercase tracking-[0.12em] text-[#fafaf9] hover:border-[#fafaf9] hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fafaf9]"
+                    className="group inline-flex items-center gap-1.5 border-b-2 border-[#fafaf9] pb-0.5 text-sm font-black uppercase tracking-[0.12em] text-[#fafaf9] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fafaf9]"
                   >
                     <span>Reach Out on X</span>
                     <ArrowUpRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -68,14 +68,14 @@ export function Footer() {
                 className="grid grid-cols-2 gap-8 lg:col-span-5"
               >
                 <div>
-                  <h3 className="text-xs font-black uppercase tracking-[0.16em] text-[#09090b]">
+                  <h3 className="text-xs font-black uppercase tracking-[0.16em] text-[#fafaf9] underline decoration-[#fafaf9]/45 decoration-2 underline-offset-4">
                     Explore
                   </h3>
                   <ul className="mt-3 space-y-2 text-sm font-bold text-[#fafaf9]">
                     <li>
                       <Link
                         href="/stickers"
-                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         Stickers
                       </Link>
@@ -83,7 +83,7 @@ export function Footer() {
                     <li>
                       <Link
                         href="/#sponsor"
-                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         Sponsors
                       </Link>
@@ -91,7 +91,7 @@ export function Footer() {
                     <li>
                       <Link
                         href="/#faq"
-                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-block transition-transform duration-150 hover:translate-x-1 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         FAQ
                       </Link>
@@ -100,7 +100,7 @@ export function Footer() {
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-black uppercase tracking-[0.16em] text-[#09090b]">
+                  <h3 className="text-xs font-black uppercase tracking-[0.16em] text-[#fafaf9] underline decoration-[#fafaf9]/45 decoration-2 underline-offset-4">
                     Connect
                   </h3>
                   <ul className="mt-3 space-y-2 text-sm font-bold text-[#fafaf9]">
@@ -109,7 +109,7 @@ export function Footer() {
                         href="https://x.com/holyarsenic"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         <svg
                           viewBox="0 0 24 24"
@@ -126,7 +126,7 @@ export function Footer() {
                         href="https://github.com/holyarsenic/AniStix"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         <svg
                           viewBox="0 0 24 24"
@@ -143,7 +143,7 @@ export function Footer() {
                         href="https://www.npmjs.com/package/anistix"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:text-[#09090b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
+                        className="inline-flex items-center gap-2 transition-transform duration-150 hover:translate-x-1 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf9]"
                       >
                         <Package className="size-3.5" aria-hidden="true" />
                         <span>npm</span>
@@ -172,9 +172,9 @@ export function Footer() {
                 ANISTIX
               </Link>
 
-              <div className="flex flex-col items-start gap-1 text-xs font-bold text-[#fafaf9]/90 sm:items-end sm:text-right">
+              <div className="flex flex-col items-start gap-1 text-xs font-bold text-[#fafaf9] sm:items-end sm:text-right">
                 <p>Expressive anime stickers for the web.</p>
-                <p className="text-[#09090b]">
+                <p className="font-mono text-[11px] font-semibold tracking-tight text-[#fafaf9]">
                   &copy; 2026 AniStix &middot; MIT License
                 </p>
               </div>
