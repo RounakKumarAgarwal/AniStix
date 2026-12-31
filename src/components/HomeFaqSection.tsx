@@ -30,12 +30,12 @@ const FAQS = [
 export function HomeFaqSection() {
   return (
     <section id="faq" className="relative scroll-mt-24 text-as-text-strong">
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
-        <div className="mb-8 flex items-center justify-center gap-3">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mb-6 flex items-center justify-center gap-2.5 sm:mb-8 sm:gap-3">
           <svg
             aria-hidden="true"
             viewBox="0 0 28 20"
-            className="h-4 w-6 shrink-0 text-as-brand-red"
+            className="h-3.5 w-5 shrink-0 text-as-brand-red sm:h-4 sm:w-6"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.8"
@@ -44,13 +44,13 @@ export function HomeFaqSection() {
             <path d="M4 4l10 12" />
             <path d="M16 2l8 12" />
           </svg>
-          <h2 className="text-balance text-center text-3xl font-black uppercase tracking-tight text-as-text-strong sm:text-4xl">
+          <h2 className="text-balance text-center text-2xl font-black uppercase tracking-tight text-as-text-strong sm:text-4xl">
             Common Questions
           </h2>
           <svg
             aria-hidden="true"
             viewBox="0 0 28 20"
-            className="h-4 w-6 shrink-0 text-as-brand-cobalt"
+            className="h-3.5 w-5 shrink-0 text-as-brand-cobalt sm:h-4 sm:w-6"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.8"

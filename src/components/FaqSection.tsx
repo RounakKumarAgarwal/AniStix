@@ -70,11 +70,11 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left Visual Column (~30%) */}
-        <div className="flex flex-col items-center text-center lg:col-span-4 lg:items-start lg:text-left">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-8">
+        {/* Left Visual Column (~30%, desktop only) */}
+        <div className="hidden lg:col-span-4 lg:flex lg:flex-col lg:items-start lg:text-left">
           <div className="relative">
-            <h3 className="text-4xl font-black uppercase leading-[0.9] tracking-tighter text-as-text-strong sm:text-5xl">
+            <h3 className="text-5xl font-black uppercase leading-[0.9] tracking-tighter text-as-text-strong">
               <span className="block">GOT</span>
               <span className="block text-as-brand-cobalt in-[.dark]:text-blue-400">
                 QUESTIONS?
@@ -85,7 +85,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
             <svg
               viewBox="0 0 88 32"
               aria-hidden="true"
-              className="mt-2 hidden h-7 w-20 stroke-as-brand-red lg:block"
+              className="mt-2 h-7 w-20 stroke-as-brand-red"
               fill="none"
               strokeWidth="3"
               strokeLinecap="round"
@@ -136,15 +136,15 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt sm:px-5 sm:py-4 ${
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt sm:gap-4 sm:px-5 sm:py-4 ${
                     isOpen
                       ? "bg-as-brand-red text-white"
                       : "bg-transparent text-as-text-strong"
                   }`}
                 >
-                  <div className="flex min-w-0 items-baseline gap-4">
+                  <div className="flex min-w-0 items-baseline gap-2.5 sm:gap-4">
                     <span
-                      className={`w-7 shrink-0 font-mono text-lg font-black tracking-tight sm:text-xl ${
+                      className={`w-6 shrink-0 font-mono text-sm font-black tracking-tight sm:w-7 sm:text-xl ${
                         isOpen
                           ? "text-white"
                           : "text-as-brand-cobalt in-[.dark]:text-blue-400"
@@ -173,7 +173,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
                       }}
                       className="overflow-hidden bg-as-surface in-[.dark]:bg-[#12121a]"
                     >
-                      <p className="px-4 py-3.5 text-sm leading-relaxed text-as-text sm:px-5 sm:py-4 sm:pl-15">
+                      <p className="px-3.5 py-3 text-[13px] leading-relaxed text-as-text sm:px-5 sm:py-4 sm:pl-15 sm:text-sm">
                         {renderFormattedAnswer(item.a)}
                       </p>
                     </motion.div>
@@ -182,6 +182,22 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
               </motion.div>
             );
           })}
+
+          {/* Mobile & Tablet GitHub Link */}
+          <div className="flex items-center justify-center gap-2 pt-2 lg:hidden">
+            <span className="text-xs font-medium text-as-text-faint">
+              Still need help?
+            </span>
+            <a
+              href="https://github.com/holyarsenic/AniStix/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border-b-2 border-as-brand-red pb-0.5 font-mono text-xs font-bold uppercase tracking-wider text-as-text-strong hover:border-as-brand-cobalt hover:text-as-brand-cobalt focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-as-brand-cobalt"
+            >
+              <span>Ask on GitHub</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </MotionConfig>

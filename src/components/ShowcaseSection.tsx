@@ -11,7 +11,6 @@ import {
   Huh,
   Kain,
   Kickflip,
-  MyEnemiesAreMany,
   Nah,
   Pitstop,
   Riven,
@@ -221,15 +220,6 @@ const ORGANIC_STICKERS: OrganicSticker[] = [
   },
 ];
 
-const MOBILE_STRIP_STICKERS = [
-  ORGANIC_STICKERS[0], // Ryujin
-  ORGANIC_STICKERS[6], // CaughtABug
-  ORGANIC_STICKERS[10], // Fenrir
-  ORGANIC_STICKERS[8], // Riven
-  ORGANIC_STICKERS[5], // SableRuby
-  ORGANIC_STICKERS[14], // ZombieSnarl
-];
-
 function StickerNode({
   sticker,
   onCopy,
@@ -280,10 +270,10 @@ export function ShowcaseSection() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden py-10 text-as-text-strong sm:py-16 lg:pt-18 lg:pb-12">
-        <div className="relative mx-auto flex min-h-76 max-w-5xl items-center justify-center px-4 sm:min-h-104 sm:px-6 lg:min-h-142">
-          {/* Organic Surrounding Stickers */}
-          <div className="pointer-events-none absolute inset-0">
+      <section className="relative overflow-hidden py-8 text-as-text-strong sm:py-12 lg:pt-18 lg:pb-12">
+        <div className="relative mx-auto flex min-h-0 max-w-5xl items-center justify-center px-4 sm:px-6 lg:min-h-142">
+          {/* Organic Surrounding Stickers (desktop only to keep mobile clean) */}
+          <div className="pointer-events-none absolute inset-0 hidden lg:block">
             {ORGANIC_STICKERS.map((sticker) => (
               <StickerNode
                 key={sticker.id}
@@ -409,7 +399,7 @@ export function ShowcaseSection() {
                 <StrawHat size={84} className="hidden md:block" aria-hidden="true" />
               </motion.button>
 
-              <h2 className="text-[2.65rem] font-black uppercase leading-[0.88] tracking-tighter text-as-text-strong sm:text-7xl md:text-8xl">
+              <h2 className="text-[3.5rem] font-black uppercase leading-[0.86] tracking-tighter text-as-text-strong sm:text-7xl md:text-8xl lg:text-[6.25rem]">
                 <motion.span
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -467,13 +457,13 @@ export function ShowcaseSection() {
                       />
                     </svg>
                   </span>{" "}
-                  <span className="mt-2 inline-block sm:mt-0">STICKERS.</span>
+                  <span className="mt-1.5 block sm:mt-0 sm:inline-block">STICKERS.</span>
                 </motion.span>
               </h2>
             </div>
 
             {/* Explore Link */}
-            <div className="mt-7 flex flex-col items-center gap-2">
+            <div className="mt-5 flex flex-col items-center gap-2 sm:mt-7">
               <Link
                 href="/stickers"
                 className="pointer-events-auto group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-widest text-as-text-strong hover:text-as-brand-cobalt sm:text-sm"
@@ -486,39 +476,19 @@ export function ShowcaseSection() {
               </p>
             </div>
 
-            {/* Compact Sticker Row for Mobile & Tablet */}
-            <div className="pointer-events-auto mt-6 grid grid-cols-3 place-items-center gap-3 sm:flex sm:flex-wrap sm:justify-center lg:hidden">
-              {MOBILE_STRIP_STICKERS.map((sticker) => {
-                const StickerComp = sticker.Component;
-                return (
-                  <motion.button
-                    key={sticker.id}
-                    type="button"
-                    onClick={() => handleCopySnippet(sticker.componentName)}
-                    title={`Click to copy <${sticker.componentName} />`}
-                    aria-label={`Copy ${sticker.name} TSX snippet`}
-                    whileTap={{ scale: 0.92 }}
-                    className="cursor-pointer select-none transition-transform duration-150 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-as-brand-cobalt"
-                  >
-                    <StickerComp size={68} aria-hidden="true" />
-                  </motion.button>
-                );
-              })}
-            </div>
-
-            {/* Napoleon Quote Sticker Preserved Near Bottom (always visible) */}
+            {/* Bottom Zombie Snarl Sticker (always visible) */}
             <motion.button
               type="button"
-              onClick={() => handleCopySnippet("MyEnemiesAreMany")}
-              title="Click to copy <MyEnemiesAreMany />"
-              aria-label="Copy Napoleon Quote TSX snippet"
+              onClick={() => handleCopySnippet("ZombieSnarl")}
+              title="Click to copy <ZombieSnarl />"
+              aria-label="Copy Zombie Snarl TSX snippet"
               initial={{ scale: 1, rotate: 3 }}
               whileHover={{ y: -5, scale: 1.08, rotate: -2 }}
               whileTap={{ scale: 0.94 }}
               transition={SPRING}
               className="pointer-events-auto mt-6 inline-block cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-as-brand-cobalt"
             >
-              <MyEnemiesAreMany size={118} aria-hidden="true" />
+              <ZombieSnarl size={112} aria-hidden="true" />
             </motion.button>
           </div>
         </div>

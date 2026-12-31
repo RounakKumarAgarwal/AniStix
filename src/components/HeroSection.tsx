@@ -8,6 +8,7 @@ import {
   Akari,
   AshenVow,
   Buffering,
+  CinderEdge,
   Jinx,
   NahLarp,
   NoodlePanic,
@@ -15,12 +16,13 @@ import {
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 
 const HERO_STICKERS = [
-  { id: "nah-larp", Component: NahLarp, size: 102, className: "left-3 -top-6 hidden -rotate-12 sm:block sm:scale-90 md:scale-100" },
-  { id: "buffering", Component: Buffering, size: 98, className: "right-4 -top-5 hidden rotate-12 sm:block sm:scale-90 md:scale-100" },
+  { id: "nah-larp", Component: NahLarp, size: 102, className: "left-1 -top-14 -rotate-12 scale-60 sm:left-3 sm:-top-8 sm:scale-90 md:scale-100" },
+  { id: "buffering", Component: Buffering, size: 98, className: "right-1 -top-14 rotate-12 scale-60 sm:right-4 sm:-top-8 sm:scale-90 md:scale-100" },
   { id: "ashen-vow", Component: AshenVow, size: 120, className: "-left-6 top-[38%] hidden -rotate-8 scale-75 md:block lg:-left-16 lg:scale-100" },
   { id: "jinx", Component: Jinx, size: 122, className: "-right-6 top-[34%] hidden rotate-9 scale-75 md:block lg:-right-16 lg:scale-100" },
-  { id: "akari", Component: Akari, size: 104, className: "left-8 -bottom-6 hidden rotate-10 sm:block" },
-  { id: "noodle-panic", Component: NoodlePanic, size: 100, className: "right-8 -bottom-6 hidden -rotate-7 sm:block sm:scale-90 md:scale-100" },
+  { id: "akari", Component: Akari, size: 104, className: "left-2 -bottom-13 rotate-10 scale-60 sm:left-8 sm:-bottom-8 sm:scale-90 md:scale-100" },
+  { id: "noodle-panic", Component: NoodlePanic, size: 100, className: "right-2 -bottom-13 -rotate-7 scale-60 sm:right-8 sm:-bottom-8 sm:scale-90 md:scale-100" },
+  { id: "cinder-edge", Component: CinderEdge, size: 92, className: "-right-20 -top-8 hidden rotate-12 xl:block" },
 ] as const;
 
 export function HeroSection() {
@@ -58,14 +60,14 @@ export function HeroSection() {
 
           <svg
             viewBox="0 0 24 24"
-            className="absolute left-[14%] top-[24%] hidden size-5 fill-as-brand-red sm:block"
+            className="absolute left-[8%] top-[18%] size-4 fill-as-brand-red sm:left-[14%] sm:top-[24%] sm:size-5"
           >
             <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
           </svg>
 
           <svg
             viewBox="0 0 24 24"
-            className="absolute right-[15%] bottom-[26%] hidden size-6 fill-as-brand-cobalt sm:block"
+            className="absolute right-[8%] bottom-[6%] size-4.5 fill-as-brand-cobalt sm:right-[15%] sm:bottom-[26%] sm:size-6"
           >
             <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
           </svg>
@@ -114,7 +116,7 @@ export function HeroSection() {
           </div>
 
           {/* Editorial Description */}
-          <p className="mt-7 max-w-xl text-base font-extrabold tracking-tight text-as-text-strong sm:text-xl">
+          <p className="mt-14 max-w-xl text-base font-extrabold tracking-tight text-as-text-strong sm:mt-10 sm:text-xl">
             <span className="relative inline-block">
               62 expressive
               <svg

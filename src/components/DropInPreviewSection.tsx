@@ -119,32 +119,33 @@ export function DropInPreviewSection() {
           </svg>
         </div>
 
-        <div className="rounded-3xl border-2 border-[#09090b] bg-as-surface p-5 sm:p-6 in-[.dark]:border-white/25">
+        <div className="rounded-2xl border-2 border-[#09090b] bg-as-surface p-4 sm:rounded-3xl sm:p-6 in-[.dark]:border-white/25">
           {/* Header matching Sticker Preview Modal */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-as-line-faint pb-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-lg font-black uppercase tracking-tight text-as-text-strong sm:text-xl">
+          <div className="mb-4 flex items-start justify-between gap-3 border-b border-as-line-faint pb-3.5 sm:mb-5 sm:items-center sm:pb-4">
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2.5">
+              <h2 className="text-base font-black uppercase tracking-tight text-as-text-strong sm:text-xl">
                 {active.label}
               </h2>
-              <span className="rounded-lg bg-as-brand-cobalt px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+              <span className="rounded-md bg-as-brand-cobalt px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white sm:rounded-lg sm:px-2.5 sm:text-[11px]">
                 {active.pack}
               </span>
             </div>
 
             <Link
               href="/stickers"
-              className="group inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border-2 border-[#121218] bg-as-brand-red px-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-as-brand-red-hover in-[.dark]:border-[#09090e]"
+              className="group inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border-2 border-[#121218] bg-as-brand-red px-2.5 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-as-brand-red-hover sm:gap-1.5 sm:px-3 sm:text-xs in-[.dark]:border-[#09090e]"
             >
-              <span>All 62 Stickers</span>
+              <span className="sm:hidden">All 62</span>
+              <span className="hidden sm:inline">All 62 Stickers</span>
               <ArrowUpRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
 
           {/* 2-Column Body matching Sticker Preview Modal */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-stretch md:gap-6">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-stretch md:gap-6">
             {/* Left: Live Sticker Stage */}
             <div
-              className={`flex h-60 items-center justify-center overflow-hidden rounded-2xl border-2 border-as-line p-4 sm:h-64 md:h-auto md:min-h-80 ${stageGroundClass}`}
+              className={`flex h-56 items-center justify-center overflow-hidden rounded-2xl border-2 border-as-line p-4 sm:h-64 md:h-auto md:min-h-80 ${stageGroundClass}`}
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -162,9 +163,9 @@ export function DropInPreviewSection() {
             {/* Right: Controls + Usage */}
             <div className="flex min-w-0 flex-col justify-between gap-4">
               {/* Controls Card */}
-              <div className="space-y-4 rounded-2xl border border-as-line-faint bg-as-well/55 p-4">
-                <label className="flex items-center gap-3">
-                  <span className="w-24 shrink-0 text-xs font-bold uppercase tracking-wider text-as-text-faint">
+              <div className="space-y-4 rounded-2xl border border-as-line-faint bg-as-well/55 p-3.5 sm:p-4">
+                <label className="flex items-center gap-2.5 sm:gap-3">
+                  <span className="w-16 shrink-0 text-xs font-bold uppercase tracking-wider text-as-text-faint sm:w-24">
                     Size
                   </span>
                   <input
@@ -208,14 +209,14 @@ export function DropInPreviewSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div className="flex flex-col gap-2 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-as-text-faint">
                     Sticker
                   </span>
                   <div
                     role="group"
                     aria-label="Choose demo sticker"
-                    className="flex flex-wrap items-center gap-1.5"
+                    className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center"
                   >
                     {DEMO_STICKERS.map((item) => {
                       const isActive = item.id === active.id;
@@ -225,7 +226,7 @@ export function DropInPreviewSection() {
                           type="button"
                           aria-pressed={isActive}
                           onClick={() => setActiveId(item.id)}
-                          className={`cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-bold ${
+                          className={`h-8.5 cursor-pointer truncate rounded-lg border px-2.5 text-xs font-bold sm:h-auto sm:py-1 ${
                             isActive
                               ? "border-as-brand-red bg-as-brand-red text-white"
                               : "border-as-line-faint bg-as-surface text-as-text-strong hover:border-as-brand-cobalt"
@@ -263,7 +264,7 @@ export function DropInPreviewSection() {
                       className="h-7 shrink-0 rounded-lg px-2.5 text-[11px] font-semibold"
                     />
                   </div>
-                  <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-5 text-as-text-strong">
+                  <pre className="whitespace-pre-wrap break-words p-3.5 font-mono text-xs leading-5 text-as-text-strong">
                     <code>{tsxSnippet}</code>
                   </pre>
                 </div>

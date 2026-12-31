@@ -502,14 +502,14 @@ export function StickerWorkbench() {
       {isPreviewOpen &&
         createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4 py-6 backdrop-blur-sm sm:px-6 sm:py-8 md:p-10"
             role="dialog"
             aria-modal="true"
             aria-label={`${activeSticker.name} settings`}
             onClick={() => setIsPreviewOpen(false)}
           >
             <div
-              className="as-modal-in max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border-2 border-as-line bg-as-surface p-4 shadow-[0_10px_30px_rgba(0,0,0,0.28)] sm:max-h-[calc(100dvh-4rem)] sm:rounded-3xl sm:p-6"
+              className="as-modal-in max-h-[calc(100dvh-3rem)] w-full max-w-md overflow-y-auto rounded-2xl border-2 border-as-line bg-as-surface p-4 shadow-[0_10px_30px_rgba(0,0,0,0.28)] sm:max-h-[calc(100dvh-4rem)] sm:max-w-xl sm:rounded-3xl sm:p-6 md:max-h-[calc(100dvh-5rem)] md:max-w-2xl lg:max-w-3xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-4 flex items-center justify-between gap-3 border-b border-as-line-faint pb-3.5 sm:mb-5 sm:pb-4">
@@ -534,7 +534,7 @@ export function StickerWorkbench() {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.15fr] md:items-stretch md:gap-6">
               <div
                 ref={previewRef}
-                className={`flex h-52 items-center justify-center overflow-hidden rounded-2xl border-2 border-as-line p-4 sm:h-64 md:h-auto md:min-h-80 ${stageGroundClass}`}
+                className={`flex h-44 items-center justify-center overflow-hidden rounded-2xl border-2 border-as-line p-4 sm:h-56 md:h-auto md:min-h-72 ${stageGroundClass}`}
               >
                 {stickerElement}
               </div>
